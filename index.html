@@ -3,1740 +3,1195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gadaikanku. - Solusi Pembiayaan Cepat &amp; Terpercaya</title>
+  <title>Gadaikanku — Solusi Pembiayaan & Konsultasi Terarah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            surface: '#FFFFFF',
+            surfaceSoft: '#F3EFEA',
+            ink: '#1C242B',
+            inkMuted: '#5C6770',
+            pine: {
+              900: '#0F2A2E',
+              800: '#163A40',
+              700: '#1F4E56',
+            },
+            amberWarm: {
+              500: '#D99B26',
+              600: '#BA8016',
+              100: '#FDF6E7',
+            },
+            sage: {
+              600: '#2E6F5E',
+              100: '#EBF5F1',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 42, 46, 0.08)',
+            card: '0 4px 20px -4px rgba(28, 36, 43, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #ffffff;
-      --bg-soft: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #ea580c;
-      --primary-dark: #c2410c;
-      --primary-soft: #fff7ed;
-      --wa: #22c55e;
-      --wa-dark: #16a34a;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-
-      /* Palet Ikon Modern (Fintech & Trust Gradient + Glass/Soft Tint) */
-      --ic-speed-bg: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      --ic-speed-fg: #ea580c;
-      --ic-speed-ring: rgba(234, 88, 12, 0.22);
-
-      --ic-car-bg: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-      --ic-car-fg: #4f46e5;
-      --ic-car-ring: rgba(79, 70, 229, 0.22);
-
-      --ic-moto-bg: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
-      --ic-moto-fg: #0891b2;
-      --ic-moto-ring: rgba(8, 145, 178, 0.22);
-
-      --ic-home-bg: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-      --ic-home-fg: #16a34a;
-      --ic-home-ring: rgba(22, 163, 74, 0.22);
-
-      --ic-rate-bg: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
-      --ic-rate-fg: #c026d3;
-      --ic-rate-ring: rgba(192, 38, 211, 0.22);
-
-      --ic-safe-bg: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      --ic-safe-fg: #2563eb;
-      --ic-safe-ring: rgba(37, 99, 235, 0.22);
-
-      --ic-cash-bg: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
-      --ic-cash-fg: #0d9488;
-      --ic-cash-ring: rgba(13, 148, 136, 0.22);
-    }
-
-    body.dark {
-      --bg: #0b1120;
-      --bg-soft: #111827;
-      --card: #162032;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #263248;
-      --primary: #f97316;
-      --primary-dark: #ea580c;
-      --primary-soft: rgba(249, 115, 22, 0.14);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-
-      --ic-speed-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.22) 0%, rgba(234, 88, 12, 0.12) 100%);
-      --ic-speed-fg: #fb923c;
-      --ic-speed-ring: rgba(251, 146, 60, 0.28);
-
-      --ic-car-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.24) 0%, rgba(79, 70, 229, 0.12) 100%);
-      --ic-car-fg: #818cf8;
-      --ic-car-ring: rgba(129, 140, 248, 0.28);
-
-      --ic-moto-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.22) 0%, rgba(8, 145, 178, 0.12) 100%);
-      --ic-moto-fg: #22d3ee;
-      --ic-moto-ring: rgba(34, 211, 238, 0.28);
-
-      --ic-home-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.22) 0%, rgba(22, 163, 74, 0.12) 100%);
-      --ic-home-fg: #4ade80;
-      --ic-home-ring: rgba(74, 222, 128, 0.28);
-
-      --ic-rate-bg: linear-gradient(135deg, rgba(217, 70, 239, 0.22) 0%, rgba(192, 38, 211, 0.12) 100%);
-      --ic-rate-fg: #e879f9;
-      --ic-rate-ring: rgba(232, 121, 249, 0.28);
-
-      --ic-safe-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.24) 0%, rgba(37, 99, 235, 0.12) 100%);
-      --ic-safe-fg: #60a5fa;
-      --ic-safe-ring: rgba(96, 165, 250, 0.28);
-
-      --ic-cash-bg: linear-gradient(135deg, rgba(20, 184, 166, 0.22) 0%, rgba(13, 148, 136, 0.12) 100%);
-      --ic-cash-fg: #2dd4bf;
-      --ic-cash-ring: rgba(45, 212, 191, 0.28);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.25s, color 0.25s;
-    }
-
-    a { text-decoration: none; color: inherit; }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-
-    /* Navbar */
-    header.navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.25s;
-    }
-    body.dark header.navbar { background: rgba(11, 17, 32, 0.92); }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 16px;
-    }
-
-    /* Logo pinjamanku. */
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #ff4d4d 0%, #f97316 55%, #fbbf24 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-    .brand-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      background: linear-gradient(90deg, #e11d48 0%, #f97316 55%, #eab308 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .brand-sub {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    nav.nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    nav.nav-links a:hover, nav.nav-links button.nav-btn:hover { color: var(--primary); }
-    button.nav-btn {
-      background: none;
-      border: none;
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--text);
-      transition: transform 0.18s, background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .icon-btn:hover { transform: translateY(-1px); border-color: #cbd5e1; }
-    .icon-btn.wa-icon {
-      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-    }
-    .icon-btn.mail-icon {
-      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-    }
-    .icon-btn.theme-icon {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #b45309;
-    }
-    body.dark .icon-btn.theme-icon {
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      border-color: #475569;
-      color: #fbbf24;
-    }
-
-    /* Hero Section */
-    .hero { padding: 48px 0 32px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(249, 115, 22, 0.25);
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #c2410c;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.08);
-    }
-    body.dark .badge-pill {
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(234, 88, 12, 0.1) 100%);
-      border-color: rgba(251, 146, 60, 0.35);
-      color: #fdba74;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 4.2vw, 3.45rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-
-    .hero-desc {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 520px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .btn-wa-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 14px 26px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
-      transition: filter 0.2s, transform 0.15s;
-    }
-    .btn-wa-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 14px 24px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, color 0.2s;
-    }
-    .btn-outline:hover { border-color: #6366f1; color: #4f46e5; }
-    body.dark .btn-outline:hover { border-color: #818cf8; color: #a5b4fc; }
-
-    .hero-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 22px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .check-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .check-badge {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Hero 3x2 Feature Cards */
-    .hero-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .mini-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 14px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .mini-card:hover { transform: translateY(-3px); border-color: #cbd5e1; }
-
-    /* Modern Icon Circles with Color Variants */
-    .icon-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: var(--ic-speed-bg);
-      color: var(--ic-speed-fg);
-      border: 1px solid var(--ic-speed-ring);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s;
-    }
-    .mini-card:hover .icon-circle,
-    .adv-card:hover .icon-circle,
-    .doc-card:hover .icon-circle {
-      transform: scale(1.06);
-    }
-
-    .ic-speed { background: var(--ic-speed-bg); color: var(--ic-speed-fg); border-color: var(--ic-speed-ring); }
-    .ic-car   { background: var(--ic-car-bg);   color: var(--ic-car-fg);   border-color: var(--ic-car-ring); }
-    .ic-moto  { background: var(--ic-moto-bg);  color: var(--ic-moto-fg);  border-color: var(--ic-moto-ring); }
-    .ic-home  { background: var(--ic-home-bg);  color: var(--ic-home-fg);  border-color: var(--ic-home-ring); }
-    .ic-rate  { background: var(--ic-rate-bg);  color: var(--ic-rate-fg);  border-color: var(--ic-rate-ring); }
-    .ic-safe  { background: var(--ic-safe-bg);  color: var(--ic-safe-fg);  border-color: var(--ic-safe-ring); }
-    .ic-cash  { background: var(--ic-cash-bg);  color: var(--ic-cash-fg);  border-color: var(--ic-cash-ring); }
-
-    .mini-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; }
-    .mini-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-
-    /* Dotted Divider */
-    .dotted-divider {
-      display: flex;
-      justify-content: center;
-      padding: 36px 0;
-    }
-
-    /* Stats Row */
-    .stats-section {
-      position: relative;
-      padding: 20px 0 48px;
-      overflow: hidden;
-    }
-    .orbit-deco {
-      position: absolute;
-      right: -30px;
-      top: 10px;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      text-align: center;
-    }
-    .stat-num {
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 4px;
-    }
-    .stat-label { font-size: 0.92rem; color: var(--muted); font-weight: 500; }
-
-    /* Section Headings */
-    section.block { padding: 64px 0; }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--primary);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-    .section-head p { color: var(--muted); font-size: 0.98rem; }
-
-    /* Produk Kami */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    .product-card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-    .product-card:hover { transform: translateY(-4px); }
-    .product-card.popular {
-      border: 2px solid var(--primary);
-    }
-    .popular-tag {
-      position: absolute;
-      top: -14px;
-      right: 24px;
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
-    }
-    .product-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .product-top-row .icon-circle { margin-bottom: 0; }
-    .product-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; }
-    .product-card .desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
-    .product-specs { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-    .product-specs li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-    .product-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-    }
-    .link-simulasi {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-    .link-simulasi:hover { gap: 12px; }
-
-    /* Keunggulan 4 Kolom */
-    .advantages-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .adv-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .adv-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
-    .adv-card p { font-size: 0.85rem; color: var(--muted); }
-
-    /* Kalkulator Simulasi */
-    .calc-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
-    }
-    .calc-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-    .calc-tab {
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .calc-tab.active {
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
-    }
-
-    .calc-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .calc-row-head label { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
-    .calc-nominal-display { font-size: 1.25rem; font-weight: 800; }
-
-    .slider-input-wrap {
-      display: grid;
-      grid-template-columns: 1fr 180px;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 26px;
-    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .chev { transform: rotate(90deg); }
     input[type="range"] {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 6px;
-      background: var(--border);
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
-    }
-    .rp-input-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: var(--bg);
-      gap: 8px;
-    }
-    .rp-input-box span { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
-    .rp-input-box input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.98rem;
-      outline: none;
-    }
-
-    .tenor-label { display: block; font-size: 0.92rem; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
-    .tenor-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .tenor-btn {
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .tenor-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .result-box {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      background: var(--bg-soft);
-      margin-bottom: 16px;
-    }
-    .result-box .caption {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .result-box .amount {
-      font-size: clamp(1.8rem, 3vw, 2.35rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, #ea580c 0%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .calc-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    /* Cara Kerja */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-    .step-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
-    }
-    .step-card:nth-child(2) .step-badge {
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
-    }
-    .step-card:nth-child(3) .step-badge {
-      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
-    }
-    .step-card:nth-child(4) .step-badge {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
-    }
-    .step-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-    .step-card p { font-size: 0.88rem; color: var(--muted); }
-
-    /* Persyaratan */
-    .docs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .doc-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      box-shadow: var(--shadow);
-    }
-    .doc-card .icon-circle { margin-bottom: 0; flex-shrink: 0; }
-    .doc-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
-    .doc-card p { font-size: 0.85rem; color: var(--muted); }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .faq-question {
-      width: 100%;
-      padding: 20px 24px;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .faq-chevron-wrap {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--ic-car-bg);
-      color: var(--ic-car-fg);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .faq-answer {
-      padding: 0 24px 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: none;
-    }
-    .faq-item.open .faq-answer { display: block; }
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
-    .faq-chevron { transition: transform 0.2s; }
-
-    /* Bottom CTA */
-    .bottom-cta {
-      position: relative;
-      text-align: center;
-      padding: 72px 24px;
-      overflow: hidden;
-    }
-    .atom-bg {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      opacity: 0.22;
-      pointer-events: none;
-    }
-    .bottom-cta h2 {
-      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
-      font-weight: 800;
-      margin-bottom: 12px;
-      position: relative;
-    }
-    .bottom-cta p {
-      color: var(--muted);
-      margin-bottom: 28px;
-      position: relative;
-    }
-    .bottom-cta-btns {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      position: relative;
-    }
-    .btn-phone {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 14px 26px;
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-    }
-    body.dark .btn-phone {
-      background: linear-gradient(135deg, #334155 0%, #475569 100%);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 56px 0 40px;
-      background: var(--bg);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-      gap: 36px;
-    }
-    .footer-brand h4 { font-size: 1.05rem; font-weight: 800; }
-    .footer-brand .sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
-    .footer-brand p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; line-height: 1.65; }
-    .footer-col h5 {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--muted); }
-    .footer-col ul a:hover { color: var(--primary); }
-    .contact-highlight { color: var(--primary); font-weight: 700; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.2);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .products-grid { grid-template-columns: 1fr; }
-      .advantages-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      nav.nav-links { display: none; }
-    }
-    @media (max-width: 600px) {
-      .hero-cards { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .docs-grid, .advantages-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
-      .slider-input-wrap { grid-template-columns: 1fr; }
+      accent-color: #D99B26;
     }
   </style>
 </head>
-<body>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-amberWarm-100 selection:text-pine-900">
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand-logo" aria-label="Gadaikanku Express">
-        <div class="brand-mark">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.7 12 23C16.6 21.7 20 16.8 20 11.5V5.5L12 2Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M9.5 16V8.5H13C14.3807 8.5 15.5 9.61929 15.5 11C15.5 12.3807 14.3807 13.5 13 13.5H9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="16.5" cy="7.5" r="1.5" fill="#fef08a"/>
-          </svg>
+  <!-- TOP DISCLAIMER BAR -->
+  <div class="bg-pine-900 text-stone-300 text-[11px] sm:text-xs py-2 px-4 text-center border-b border-white/10">
+    Layanan informasi & konsultasi awal pembiayaan • Ketentuan akhir mengikuti mitra pembiayaan resmi
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pine-900 flex items-center justify-center relative shadow-sm">
+          <span class="font-display font-extrabold text-lg text-white">G</span>
+          <span class="w-2 h-2 rounded-full bg-amberWarm-500 absolute top-2 right-2"></span>
         </div>
-        <div class="brand-text-wrap">
-          <span class="brand-title">gadaikanku.</span>
-          <span class="brand-sub">SOLUSI PEMBIAYAAN</span>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-pine-900 block leading-none">
+            GADAIKANKU
+          </span>
+          <span class="text-[11px] font-medium text-inkMuted tracking-wider uppercase">Pembiayaan</span>
         </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#produk">Produk</a>
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#simulasi">Simulasi</a>
-        <a href="#cara-kerja">Cara Kerja</a>
-        <a href="#syarat">Syarat</a>
-        <a href="#faq">FAQ</a>
-        <button class="nav-btn" onclick="openModal('modalArtikel')">Artikel</button>
-        <button class="nav-btn" onclick="openModal('modalAdmin')">Admin</button>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-inkMuted">
+        <a href="#produk" class="hover:text-pine-900 transition">Produk</a>
+        <a href="#cara-kerja" class="hover:text-pine-900 transition">Cara Kerja</a>
+        <a href="#kalkulator" class="hover:text-pine-900 transition">Kalkulator</a>
+        <a href="#simulasi" class="hover:text-pine-900 transition">Simulasi</a>
+        <a href="#tentang" class="hover:text-pine-900 transition">Tentang</a>
+        <a href="#faq" class="hover:text-pine-900 transition">FAQ</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://wa.me/6281277875321?text=Halo%20Gadaikanku%20Express,%20saya%20ingin%20konsultasi%20gadai%20BPKB%20/%20Sertifikat." target="_blank" class="icon-btn wa-icon" title="Chat WhatsApp" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
+      <div class="flex items-center gap-2.5">
+        <button onclick="bukaPanelPengelola()" class="text-xs font-semibold text-inkMuted hover:text-pine-900 px-3 py-2 rounded-xl border border-stone-200 bg-white transition">
+          Pengelola
+        </button>
+        <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition">
+          Hitung Angsuran
         </a>
-        <a href="mailto:gadaikankuexpress@gmail.com" class="icon-btn mail-icon" title="Kirim Email" aria-label="Email">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-        </a>
-        <button class="icon-btn theme-icon" onclick="toggleDark()" title="Ganti Tema" aria-label="Mode Gelap">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        <button id="menuBtn" class="md:hidden p-2 rounded-xl border border-stone-200 bg-white text-ink" aria-label="Buka menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
     </div>
+
+    <div id="mobileNav" class="hidden md:hidden bg-white border-b border-stone-200 px-4 py-3 space-y-2 text-sm font-medium text-inkMuted">
+      <a href="#produk" class="block py-1.5 hover:text-pine-900">Produk</a>
+      <a href="#cara-kerja" class="block py-1.5 hover:text-pine-900">Cara Kerja</a>
+      <a href="#kalkulator" class="block py-1.5 hover:text-pine-900">Kalkulator</a>
+      <a href="#simulasi" class="block py-1.5 hover:text-pine-900">Simulasi</a>
+      <a href="#tentang" class="block py-1.5 hover:text-pine-900">Tentang</a>
+      <a href="#faq" class="block py-1.5 hover:text-pine-900">FAQ</a>
+      <button onclick="bukaPanelPengelola()" class="block w-full text-left py-1.5 text-pine-900 font-semibold">Akses Pengelola</button>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <circle cx="12" cy="8" r="6"/>
-            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-          </svg>
-          Terpercaya &amp; Berizin Resmi
+  <!-- HERO -->
+  <section class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-gradient-to-br from-pine-900 via-pine-800 to-pine-700 text-white p-7 sm:p-12 lg:p-14 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-amberWarm-100 text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberWarm-500"></span>
+            Konsultasi Jaminan BPKB & Sertifikat
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight">
+            Solusi pembiayaan yang tenang, jelas, dan terarah.
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            Gadaikanku membantu merapikan kebutuhan dana awal Anda dan menghubungkannya dengan opsi pembiayaan mitra secara transparan—tanpa tekanan dan tanpa biaya konsultasi awal.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+              Hitung Estimasi Angsuran <span>→</span>
+            </a>
+            <a href="#produk" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition">
+              Lihat Pilihan Produk
+            </a>
+          </div>
+          <p class="text-xs text-stone-400 pt-1">
+            Penyaringan awal & konsultasi saja; bukan penawaran kredit mengikat.
+          </p>
         </div>
 
-        <h1>Butuh Dana Cepat? Gadai BPKB &amp; Sertifikat Rumah Anda</h1>
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white/[0.08] border border-white/15 p-6 sm:p-7 backdrop-blur-sm space-y-5">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-amberWarm-500">Ringkasan Layanan</p>
+              <h2 class="font-display text-xl font-bold text-white mt-1">
+                Cek kelayakan jaminan sebelum diskusi lanjut
+              </h2>
+            </div>
 
-        <p class="hero-desc">
-          Cairkan dana tunai dengan jaminan BPKB motor, BPKB mobil, atau sertifikat SHM/SHGB. Proses cepat, pencairan penuh tanpa potongan, dan bunga ringan mulai 0,9% per bulan.
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">BPKB Motor</span>
+                <span class="font-semibold text-amberWarm-100">Min. Tahun 2016</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">BPKB Mobil</span>
+                <span class="font-semibold text-amberWarm-100">Min. Tahun 2013</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">Multiguna Properti</span>
+                <span class="font-semibold text-amberWarm-100">Sertifikat Rumah</span>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between text-xs text-stone-300 border-t border-white/10">
+              <span>Layanan WhatsApp Aktif</span>
+              <span class="font-semibold text-white">0812-7787-5321</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK -->
+  <section id="produk" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Pilihan Produk</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Sesuaikan jaminan dengan rencana Anda
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base mt-2.5 leading-relaxed">
+          Pilih kategori di bawah untuk langsung mengisi data awal pada formulir simulasi atau konsultasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sage-100 text-sage-600 mb-4">
+              Jaminan Kendaraan
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Dana Tunai BPKB Motor</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Opsi pembiayaan dengan agunan BPKB sepeda motor untuk kebutuhan dana cepat dan terencana.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('BPKB Motor')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan BPKB Motor <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sage-100 text-sage-600 mb-4">
+              Jaminan Kendaraan
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Dana Tunai BPKB Mobil</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Konsultasi pembiayaan berbasis BPKB mobil dengan plafon dan tenor yang dapat disesuaikan.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('BPKB Mobil')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan BPKB Mobil <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amberWarm-100 text-amberWarm-600 mb-4">
+              Agunan Properti
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Multiguna Sertifikat Rumah</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Informasi awal pembiayaan multiguna dengan agunan sertifikat rumah untuk kebutuhan lebih besar.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('Sertifikat Rumah')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan Sertifikat <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-inkMuted mb-4">
+              Informasi Awal
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Pembiayaan Kendaraan</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Bantu petakan pilihan produk pembiayaan kendaraan yang paling sesuai dengan profil kebutuhan Anda.
+            </p>
+          </div>
+          <a href="#hubungi" onclick="setHubungiProduk('Pembiayaan Kendaraan')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Tanya Detailnya <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KALKULATOR ESTIMASI ANGSURAN (CAPTURE 3) -->
+  <section id="kalkulator" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Simulasi Cicilan</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Estimasi Angsuran per Bulan
+        </h2>
+        <p class="text-inkMuted text-sm mt-2">
+          Pilih jenis jaminan, atur nominal pinjaman, dan pilih tenor untuk melihat perkiraan angsuran bulanan.
+        </p>
+      </div>
+
+      <div class="bg-surface rounded-3xl p-6 sm:p-9 border border-stone-200/90 shadow-soft space-y-7">
+        <!-- Tab Pilihan Jaminan -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5" id="calcJaminanTabs">
+          <button type="button" data-jaminan="BPKB Motor"
+            class="calc-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition">
+            BPKB Motor
+          </button>
+          <button type="button" data-jaminan="BPKB Mobil"
+            class="calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
+            BPKB Mobil
+          </button>
+          <button type="button" data-jaminan="Sertifikat Rumah"
+            class="calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
+            Sertifikat Rumah
+          </button>
+        </div>
+
+        <!-- Nominal Pinjaman Slider & Input -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="calcSlider" class="text-xs sm:text-sm font-medium text-inkMuted">Nominal Pinjaman:</label>
+            <span id="calcNominalLabel" class="font-display text-lg sm:text-xl font-extrabold text-pine-900">
+              Rp 27.500.000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8">
+              <input type="range" id="calcSlider" min="2000000" max="500000000" step="500000" value="27500000"
+                class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-inkMuted mt-1">
+                <span>Rp 2 Jt</span>
+                <span>Rp 250 Jt</span>
+                <span>Rp 500 Jt</span>
+              </div>
+            </div>
+            <div class="sm:col-span-4">
+              <div class="flex items-center rounded-xl border border-stone-200 bg-canvas px-3.5 py-2.5 focus-within:border-pine-700 focus-within:bg-white">
+                <span class="text-xs font-semibold text-inkMuted mr-2">Rp</span>
+                <input type="number" id="calcNominalInput" min="1000000" max="1000000000" step="500000" value="27500000"
+                  class="w-full bg-transparent text-sm font-bold text-pine-900 focus:outline-none text-right" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tenor Bulan -->
+        <div class="space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-inkMuted">Tenor (bulan):</p>
+          <div class="flex flex-wrap items-center gap-2.5" id="calcTenorTabs">
+            <button type="button" data-tenor="12"
+              class="tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
+              12 bln
+            </button>
+            <button type="button" data-tenor="24"
+              class="tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
+              24 bln
+            </button>
+            <button type="button" data-tenor="36"
+              class="tenor-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition">
+              36 bln
+            </button>
+          </div>
+        </div>
+
+        <!-- Kotak Hasil Angsuran -->
+        <div class="rounded-2xl border border-stone-200/90 bg-canvas p-6 text-center space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-inkMuted">ANGSURAN PER BULAN</p>
+          <p id="calcAngsuranHasil" class="font-display text-3xl sm:text-4xl font-extrabold text-amberWarm-600">
+            Rp 1.011.389
+          </p>
+        </div>
+
+        <p class="text-center text-xs text-inkMuted">
+          *Estimasi bunga flat sesuai jenis jaminan. Nilai akhir berdasarkan verifikasi aset dan ketentuan mitra pembiayaan.
         </p>
 
-        <div class="hero-cta-group">
-          <a href="https://wa.me/6281277875321?text=Halo%20Gadaikanku%20Express,%20saya%20mau%20konsultasi%20gratis." target="_blank" class="btn-wa-primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            Konsultasi Gratis
-          </a>
-          <a href="#simulasi" class="btn-outline">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2">
-              <rect width="16" height="20" x="4" y="2" rx="2"/>
-              <line x1="8" x2="16" y1="6" y2="6"/>
-              <line x1="8" x2="8" y1="10" y2="10"/>
-              <line x1="12" x2="12" y1="10" y2="10"/>
-              <line x1="16" x2="16" y1="10" y2="10"/>
-              <line x1="8" x2="8" y1="14" y2="14"/>
-              <line x1="12" x2="12" y1="14" y2="14"/>
-              <line x1="16" x2="16" y1="14" y2="14"/>
-            </svg>
-            Hitung Simulasi
-          </a>
-        </div>
-
-        <div class="hero-checks">
-          <span class="check-item">
-            <span class="check-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Pengajuan cepat disetujui
-          </span>
-          <span class="check-item">
-            <span class="check-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Dana cair penuh tanpa potongan
-          </span>
-          <span class="check-item">
-            <span class="check-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Bunga ringan mulai 0,9%/bulan
-          </span>
-        </div>
-      </div>
-
-      <!-- 3x2 Cards -->
-      <div class="hero-cards">
-        <div class="mini-card">
-          <div class="icon-circle ic-speed">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Proses Cepat</h3>
-          <p>Persetujuan dalam 30 menit</p>
-        </div>
-
-        <div class="mini-card">
-          <div class="icon-circle ic-car">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          </div>
-          <h3>BPKB Mobil</h3>
-          <p>Dana hingga Rp500 juta</p>
-        </div>
-
-        <div class="mini-card">
-          <div class="icon-circle ic-moto">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
-          </div>
-          <h3>BPKB Motor</h3>
-          <p>Tenor hingga 36 bulan</p>
-        </div>
-
-        <div class="mini-card">
-          <div class="icon-circle ic-home">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <h3>Sertifikat Rumah</h3>
-          <p>Dana hingga 90% nilai aset</p>
-        </div>
-
-        <div class="mini-card">
-          <div class="icon-circle ic-rate">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-          </div>
-          <h3>Bunga Ringan</h3>
-          <p>Mulai 0,9% per bulan</p>
-        </div>
-
-        <div class="mini-card">
-          <div class="icon-circle ic-safe">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Berizin Resmi</h3>
-          <p>Diawasi OJK</p>
+        <div class="flex justify-center">
+          <button type="button" onclick="terapkanKalkulatorKeSimulasi()"
+            class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-8 py-4 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+            <span>Ajukan Pinjaman Sekarang</span>
+            <span>→</span>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dotted Line -->
-  <div class="dotted-divider">
-    <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
-      <polyline points="8,14 82,8 155,18 228,9 302,14" stroke="#cbd5e1" stroke-width="1.3"/>
-      <circle cx="8" cy="14" r="2.5" fill="#cbd5e1"/>
-      <circle cx="82" cy="8" r="2.5" fill="#cbd5e1"/>
-      <circle cx="155" cy="18" r="2.5" fill="#cbd5e1"/>
-      <circle cx="228" cy="9" r="2.5" fill="#cbd5e1"/>
-      <circle cx="302" cy="14" r="2.5" fill="#cbd5e1"/>
-    </svg>
-  </div>
-
-  <!-- Stats Section -->
-  <section class="stats-section">
-    <svg class="orbit-deco" width="160" height="130" viewBox="0 0 160 130" fill="none">
-      <circle cx="95" cy="65" r="36" fill="#fed7aa"/>
-      <ellipse cx="95" cy="65" rx="78" ry="22" transform="rotate(-24 95 65)" stroke="#fdba74" stroke-width="2"/>
-    </svg>
-    <div class="container stats-grid">
-      <div>
-        <div class="stat-num">5+</div>
-        <div class="stat-label">Tahun Melayani</div>
-      </div>
-      <div>
-        <div class="stat-num">95%</div>
-        <div class="stat-label">Tingkat Persetujuan</div>
-      </div>
-      <div>
-        <div class="stat-num">1 hari</div>
-        <div class="stat-label">Rata-rata Pencairan</div>
-      </div>
-      <div>
-        <div class="stat-num">24/7</div>
-        <div class="stat-label">Layanan Konsultasi</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Produk Kami -->
-  <section id="produk" class="block">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">PRODUK KAMI</div>
-        <h2>Pilih Jaminan Sesuai Kebutuhan Anda</h2>
-        <p>Gadaikanku Express membantu Anda mendapatkan pinjaman dengan jaminan aset yang Anda miliki.</p>
-      </div>
-
-      <div class="products-grid">
-        <!-- Card 1 -->
-        <div class="product-card">
-          <div>
-            <div class="product-top-row">
-              <div class="icon-circle ic-moto">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
-              </div>
-            </div>
-            <h3>Gadai BPKB Motor</h3>
-            <p class="desc">Dana cepat untuk kebutuhan harian, modal usaha, atau biaya mendesak dengan jaminan BPKB motor.</p>
-            <ul class="product-specs">
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Dana hingga <strong>Rp50 juta</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Tenor hingga <strong>36 bulan</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Bunga mulai <strong>0,9%/bulan</strong></span>
-              </li>
-            </ul>
-          </div>
-          <div class="product-footer">
-            <button class="link-simulasi" onclick="selectProductAndScroll('motor')">Cek Simulasi <span>&rarr;</span></button>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="product-card popular">
-          <span class="popular-tag">Populer</span>
-          <div>
-            <div class="product-top-row">
-              <div class="icon-circle ic-car">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-              </div>
-            </div>
-            <h3>Gadai BPKB Mobil</h3>
-            <p class="desc">Dapatkan pencairan hingga 90% dari nilai kendaraan Anda. Cocok untuk modal usaha dan investasi.</p>
-            <ul class="product-specs">
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Dana hingga <strong>Rp500 juta</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Tenor hingga <strong>60 bulan</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Bunga mulai <strong>1%/bulan</strong></span>
-              </li>
-            </ul>
-          </div>
-          <div class="product-footer">
-            <button class="link-simulasi" onclick="selectProductAndScroll('mobil')">Cek Simulasi <span>&rarr;</span></button>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="product-card">
-          <div>
-            <div class="product-top-row">
-              <div class="icon-circle ic-home">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              </div>
-            </div>
-            <h3>Gadai Sertifikat Rumah</h3>
-            <p class="desc">Pinjaman besar berjaminan SHM/SHGB untuk renovasi, pendidikan, hingga kebutuhan bisnis.</p>
-            <ul class="product-specs">
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Dana hingga <strong>Rp5 miliar</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Tenor hingga <strong>84 bulan</strong></span>
-              </li>
-              <li>
-                <span class="check-badge">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>Bunga mulai <strong>1,42%/bulan</strong></span>
-              </li>
-            </ul>
-          </div>
-          <div class="product-footer">
-            <button class="link-simulasi" onclick="selectProductAndScroll('rumah')">Cek Simulasi <span>&rarr;</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Keunggulan -->
-  <section id="keunggulan" class="block">
-    <div class="container">
-      <div class="section-head">
-        <h2>Keunggulan Gadaikanku Express</h2>
-        <p>Mengapa ribuan nasabah mempercayakan pembiayaannya kepada kami.</p>
-      </div>
-
-      <div class="advantages-grid">
-        <div class="adv-card">
-          <div class="icon-circle ic-speed">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Proses Cepat</h3>
-          <p>Pengajuan dan verifikasi kilat, dana bisa cair dalam 1 hari kerja.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="icon-circle ic-cash">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
-          </div>
-          <h3>Cair Tanpa Potongan</h3>
-          <p>Dana yang disetujui cair penuh langsung ke rekening Anda.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="icon-circle ic-rate">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
-          </div>
-          <h3>Bunga Ringan</h3>
-          <p>Bunga kompetitif dengan skema tenor fleksibel yang bisa Anda pilih.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="icon-circle ic-safe">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Aman &amp; Terpercaya</h3>
-          <p>Mitra resmi berizin, dengan sistem keamanan dan kerahasiaan data terjamin.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dotted Line -->
-  <div class="dotted-divider">
-    <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
-      <polyline points="8,14 82,8 155,18 228,9 302,14" stroke="#cbd5e1" stroke-width="1.3"/>
-      <circle cx="8" cy="14" r="2.5" fill="#cbd5e1"/>
-      <circle cx="82" cy="8" r="2.5" fill="#cbd5e1"/>
-      <circle cx="155" cy="18" r="2.5" fill="#cbd5e1"/>
-      <circle cx="228" cy="9" r="2.5" fill="#cbd5e1"/>
-      <circle cx="302" cy="14" r="2.5" fill="#cbd5e1"/>
-    </svg>
-  </div>
-
-  <!-- Kalkulator Angsuran -->
-  <section id="simulasi" class="block">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">KALKULATOR ANGSURAN</div>
-        <h2>Hitung Simulasi Angsuran Anda</h2>
-        <p>Rencanakan pinjaman dengan mudah. Hasil simulasi bersifat estimasi, bukan persetujuan pinjaman.</p>
-      </div>
-
-      <div class="calc-box">
-        <div class="calc-tabs">
-          <button class="calc-tab active" data-type="motor" onclick="setCalcProduct('motor')">BPKB Motor</button>
-          <button class="calc-tab" data-type="mobil" onclick="setCalcProduct('mobil')">BPKB Mobil</button>
-          <button class="calc-tab" data-type="rumah" onclick="setCalcProduct('rumah')">Sertifikat Rumah</button>
-        </div>
-
-        <div class="calc-row-head">
-          <label for="loanSlider">Nominal Pinjaman:</label>
-          <span class="calc-nominal-display" id="nominalLabel">Rp20.000.000</span>
-        </div>
-
-        <div class="slider-input-wrap">
-          <input type="range" id="loanSlider" min="2000000" max="50000000" step="500000" value="20000000" oninput="syncFromSlider(this.value)">
-          <div class="rp-input-box">
-            <span>Rp</span>
-            <input type="number" id="loanInput" value="20000000" min="1000000" max="5000000000" oninput="syncFromInput(this.value)">
-          </div>
-        </div>
-
-        <span class="tenor-label">Tenor (bulan):</span>
-        <div class="tenor-grid" id="tenorOptions"></div>
-
-        <div class="result-box">
-          <div class="caption">ANGSURAN PER BULAN</div>
-          <div class="amount" id="monthlyInstallment">Rp1.013.333</div>
-        </div>
-
-        <p class="calc-note">*Estimasi bunga flat sesuai jenis jaminan. Nilai akhir berdasarkan verifikasi aset.</p>
-
-        <div style="text-align:center;">
-          <a id="waApplyBtn" href="#" target="_blank" class="btn-wa-primary" style="width:100%;">
-            Ajukan Pinjaman Ini via WhatsApp
+  <!-- CARA KERJA -->
+  <section id="cara-kerja" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Alur Sederhana</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 leading-tight">
+          Empat langkah ringan dari simulasi hingga diskusi
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+          Data awal dicatat dengan rapi agar tim kami memahami kebutuhan Anda sebelum diteruskan atas persetujuan Anda.
+        </p>
+        <div class="pt-2">
+          <a href="#simulasi" class="inline-flex items-center gap-2 bg-pine-900 hover:bg-pine-800 text-white text-sm font-semibold px-5 py-3 rounded-xl transition">
+            Mulai Isi Data Awal <span>→</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Cara Kerja -->
-  <section id="cara-kerja" class="block">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">CARA KERJA</div>
-        <h2>Langkah Mudah Pengajuan</h2>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-badge">1</div>
-          <h3>Isi Form / Hubungi Kami</h3>
-          <p>Siapkan data aset dan data diri Anda, lalu isi formulir pengajuan.</p>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 01</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Pilih jenis jaminan</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Tentukan BPKB Motor, BPKB Mobil, atau Sertifikat Rumah yang akan dikonsultasikan.
+          </p>
         </div>
-        <div class="step-card">
-          <div class="step-badge">2</div>
-          <h3>Konsultasi &amp; Verifikasi</h3>
-          <p>Tim kami menghubungi Anda untuk membahas nominal, tenor, dan bunga.</p>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 02</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Catat nominal & tenor</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Isi estimasi dana dan rencana tenor untuk menyiapkan ringkasan konsultasi.
+          </p>
         </div>
-        <div class="step-card">
-          <div class="step-badge">3</div>
-          <h3>Survei Aset</h3>
-          <p>Kami melakukan survei dan validasi kelayakan aset jaminan Anda.</p>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 03</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Kirim & lampirkan dokumen</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Lanjutkan ke WhatsApp lalu kirim foto STNK (untuk kendaraan) bila diperlukan.
+          </p>
         </div>
-        <div class="step-card">
-          <div class="step-badge">4</div>
-          <h3>Pencairan Dana</h3>
-          <p>Setelah disetujui, dana cair penuh ke rekening Anda.</p>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 04</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Rujukan sesuai izin</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Informasi hanya diteruskan ke mitra pembiayaan setelah ada persetujuan Anda.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dotted Line -->
-  <div class="dotted-divider">
-    <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
-      <polyline points="8,14 82,8 155,18 228,9 302,14" stroke="#cbd5e1" stroke-width="1.3"/>
-      <circle cx="8" cy="14" r="2.5" fill="#cbd5e1"/>
-      <circle cx="82" cy="8" r="2.5" fill="#cbd5e1"/>
-      <circle cx="155" cy="18" r="2.5" fill="#cbd5e1"/>
-      <circle cx="228" cy="9" r="2.5" fill="#cbd5e1"/>
-      <circle cx="302" cy="14" r="2.5" fill="#cbd5e1"/>
-    </svg>
-  </div>
+  <!-- SIMULASI & KONSULTASI AWAL -->
+  <section id="simulasi" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Simulasi Awal</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 leading-tight">
+          Rencanakan kebutuhan dana Anda
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+          Lengkapi formulir ini untuk mencatat jenis jaminan, estimasi dana, serta rencana tenor sebelum terhubung langsung ke WhatsApp tim kami.
+        </p>
 
-  <!-- Persyaratan -->
-  <section id="syarat" class="block">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">PERSYARATAN</div>
-        <h2>Dokumen yang Perlu Disiapkan</h2>
+        <div class="rounded-2xl bg-surface border border-stone-200/80 p-5 space-y-2">
+          <p class="text-xs font-bold text-pine-900">Catatan Penting</p>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            • Kriteria awal kendaraan: BPKB Motor min. tahun <strong>2016</strong>; BPKB Mobil min. tahun <strong>2013</strong>.<br>
+            • Untuk jaminan <strong>Sertifikat Rumah</strong>, kolom tahun kendaraan tidak wajib diisi.<br>
+            • Setelah klik tombol WhatsApp, formulir akan otomatis kembali kosong.
+          </p>
+        </div>
       </div>
 
-      <div class="docs-grid">
-        <div class="doc-card">
-          <div class="icon-circle ic-car">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 1.8-2 3-2s2.4.5 3 2"/></svg>
-          </div>
-          <div>
-            <h3>KTP Pemohon &amp; Pasangan</h3>
-            <p>(jika sudah menikah)</p>
-          </div>
-        </div>
+      <div class="lg:col-span-7">
+        <div class="bg-surface rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-soft">
+          <h3 class="font-display text-xl font-extrabold text-pine-900">Form Simulasi & Konsultasi Awal</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1">Lengkapi kolom bertanda (*) untuk menyiapkan ringkasan konsultasi.</p>
 
-        <div class="doc-card">
-          <div class="icon-circle ic-home">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div>
-            <h3>Kartu Keluarga (KK)</h3>
-            <p>Data keluarga lengkap</p>
-          </div>
-        </div>
+          <form id="simForm" class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nama lengkap *</label>
+                <input type="text" id="sNama" required placeholder="Contoh: Budi Santoso"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nomor WhatsApp *</label>
+                <input type="tel" id="sWa" required placeholder="08xxxxxxxxxx"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+            </div>
 
-        <div class="doc-card">
-          <div class="icon-circle ic-speed">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="14" r="2"/></svg>
-          </div>
-          <div>
-            <h3>BPKB / SHM Asli</h3>
-            <p>Dokumen aset jaminan</p>
-          </div>
-        </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Jenis jaminan *</label>
+                <select id="sJenis" required
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih jenis jaminan</option>
+                  <option value="BPKB Motor">BPKB Motor</option>
+                  <option value="BPKB Mobil">BPKB Mobil</option>
+                  <option value="Sertifikat Rumah">Sertifikat Rumah</option>
+                </select>
+              </div>
+              <div id="wrapTahunKendaraan">
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Tahun kendaraan <span id="lblTahunReq">*</span></label>
+                <input type="number" id="sTahun" required placeholder="Contoh: 2019" min="1995" max="2026"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+            </div>
 
-        <div class="doc-card">
-          <div class="icon-circle ic-cash">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="18" x="5" y="3" rx="2"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>
-          </div>
-          <div>
-            <h3>Slip Gaji / Keterangan Usaha</h3>
-            <p>Bukti penghasilan pemohon</p>
-          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
+                <input type="text" id="sKota" required placeholder="Contoh: Bogor"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi dana dibutuhkan (Rp)</label>
+                <input type="number" id="sDana" value="25000000" min="1000000" step="500000"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor konsultasi</label>
+              <select id="sTenor"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                <option value="12 bulan">12 bulan</option>
+                <option value="18 bulan">18 bulan</option>
+                <option value="24 bulan" selected>24 bulan</option>
+                <option value="36 bulan">36 bulan</option>
+                <option value="48 bulan">48 bulan</option>
+              </select>
+            </div>
+
+            <div class="rounded-2xl bg-surfaceSoft border border-stone-200/80 p-5 space-y-1">
+              <div class="flex items-center justify-between text-xs text-inkMuted">
+                <span>Kebutuhan yang akan dikonsultasikan</span>
+                <span id="sTenorBadge" class="font-medium text-pine-900">Tenor: 24 bulan</span>
+              </div>
+              <p id="sDanaDisplay" class="font-display text-2xl sm:text-3xl font-extrabold text-pine-900 pt-1">
+                Rp 25.000.000
+              </p>
+              <p id="sCekUnit" class="text-xs text-inkMuted pt-1">
+                Pilih jenis jaminan untuk memeriksa ketentuan awal.
+              </p>
+            </div>
+
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Setelah WhatsApp terbuka, kirim pesan otomatis lalu lampirkan <strong>foto STNK kendaraan</strong> (untuk jaminan BPKB) agar tim Gadaikanku dapat melakukan pengecekan awal.
+            </p>
+
+            <button type="submit"
+              class="w-full sm:w-auto bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
+              Lanjutkan ke WhatsApp <span>→</span>
+            </button>
+          </form>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dotted Line -->
-  <div class="dotted-divider">
-    <svg width="310" height="24" viewBox="0 0 310 24" fill="none">
-      <polyline points="8,14 82,8 155,18 228,9 302,14" stroke="#cbd5e1" stroke-width="1.3"/>
-      <circle cx="8" cy="14" r="2.5" fill="#cbd5e1"/>
-      <circle cx="82" cy="8" r="2.5" fill="#cbd5e1"/>
-      <circle cx="155" cy="18" r="2.5" fill="#cbd5e1"/>
-      <circle cx="228" cy="9" r="2.5" fill="#cbd5e1"/>
-      <circle cx="302" cy="14" r="2.5" fill="#cbd5e1"/>
-    </svg>
-  </div>
+  <!-- TENTANG -->
+  <section id="tentang" class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Tentang Gadaikanku</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900">
+        Penghubung informasi pembiayaan yang jujur & jelas
+      </h2>
+      <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+        Gadaikanku berperan sebagai layanan informasi dan penghubung awal calon nasabah dengan perusahaan pembiayaan mitra. Kami tidak memberikan janji persetujuan instan dan selalu mengedepankan kejelasan informasi serta persetujuan calon nasabah sebelum data diteruskan.
+      </p>
+    </div>
+  </section>
+
+  <!-- HUBUNGI KAMI -->
+  <section id="hubungi" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Hubungi Kami</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Ceritakan kebutuhan pembiayaan Anda
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base mt-2.5">
+          Cocok untuk konsultasi sertifikat rumah, pembiayaan kendaraan, atau kebutuhan khusus lainnya.
+        </p>
+      </div>
+
+      <div class="bg-surface rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-soft">
+        <form id="hubForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nama lengkap *</label>
+              <input type="text" id="hNama" required placeholder="Nama Anda"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nomor WhatsApp *</label>
+              <input type="tel" id="hWa" required placeholder="08xxxxxxxxxx"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
+              <input type="text" id="hKota" required placeholder="Contoh: Bogor"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Produk yang diminati *</label>
+              <select id="hProduk" required
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                <option value="">Pilih produk</option>
+                <option value="BPKB Motor">BPKB Motor</option>
+                <option value="BPKB Mobil">BPKB Mobil</option>
+                <option value="Sertifikat Rumah">Sertifikat Rumah</option>
+                <option value="Pembiayaan Kendaraan">Pembiayaan Kendaraan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi kebutuhan dana (opsional)</label>
+              <input type="text" id="hDana" placeholder="Contoh: Rp 15.000.000"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Waktu terbaik dihubungi (opsional)</label>
+              <input type="text" id="hWaktu" placeholder="Contoh: Siang 13.00 - 15.00"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 text-xs text-inkMuted leading-relaxed cursor-pointer pt-1">
+            <input type="checkbox" id="hSetuju" required class="mt-0.5 rounded border-stone-300 text-pine-900 focus:ring-pine-700" />
+            <span>
+              Saya menyetujui untuk dihubungi oleh Gadaikanku terkait konsultasi ini dan memahami bahwa informasi saya hanya diteruskan kepada mitra pembiayaan setelah ada persetujuan.
+            </span>
+          </label>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <button type="submit"
+              class="bg-pine-900 hover:bg-pine-800 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center justify-center gap-2">
+              Kirim & Buka WhatsApp <span>→</span>
+            </button>
+            <span class="text-xs text-inkMuted">
+              Hindari mengisi NIK, no. rekening, foto KTP, atau data sensitif di form awal.
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL KHUSUS PENGELOLA (TERSEMBUNYI DARI NASABAH) -->
+  <section id="panel-pengelola" class="hidden py-14 bg-amberWarm-100/60 border-b border-amberWarm-500/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amberWarm-600">Khusus Pengelola (Tersembunyi dari Publik)</span>
+          <h2 class="font-display text-2xl font-extrabold text-pine-900 mt-1">
+            Rekap Data & Export Excel
+          </h2>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1">
+            Panel ini hanya terbuka saat PIN pengelola dimasukkan dan otomatis disembunyikan kembali saat dikunci.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportKeExcel()"
+            class="bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+            ⬇ Download Excel (.xls)
+          </button>
+          <button onclick="tambahBarisManual()"
+            class="bg-white hover:bg-stone-50 text-pine-900 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            + Input Manual
+          </button>
+          <button onclick="resetDatabase()"
+            class="bg-white hover:bg-rose-50 text-rose-700 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            Reset
+          </button>
+          <button onclick="kunciPanelPengelola()"
+            class="bg-pine-900 hover:bg-pine-800 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            Kunci Panel
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
+          <p class="text-xs text-inkMuted">Total Data Tercatat</p>
+          <p id="statTotal" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">0</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
+          <p class="text-xs text-inkMuted">Total Estimasi Dana</p>
+          <p id="statDana" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">Rp 0</p>
+        </div>
+      </div>
+
+      <div class="bg-surface rounded-2xl border border-stone-200/90 shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-pine-900 text-white">
+                <th class="py-3 px-4 font-semibold">No</th>
+                <th class="py-3 px-4 font-semibold">Tanggal</th>
+                <th class="py-3 px-4 font-semibold">Sumber</th>
+                <th class="py-3 px-4 font-semibold">Nama</th>
+                <th class="py-3 px-4 font-semibold">WhatsApp</th>
+                <th class="py-3 px-4 font-semibold">Kota / Kabupaten</th>
+                <th class="py-3 px-4 font-semibold">Jenis Jaminan / Produk</th>
+                <th class="py-3 px-4 font-semibold">Tahun Unit</th>
+                <th class="py-3 px-4 font-semibold">Estimasi Dana</th>
+                <th class="py-3 px-4 font-semibold">Tenor / Catatan</th>
+                <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bodyDatabase" class="divide-y divide-stone-100 text-ink"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FAQ -->
-  <section id="faq" class="block">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">FAQ</div>
-        <h2>Pertanyaan yang Sering Diajukan</h2>
+  <section id="faq" class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">FAQ</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Pertanyaan yang sering diajukan
+        </h2>
       </div>
 
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Berapa maksimal dana yang bisa saya pinjam?</span>
-            <span class="faq-chevron-wrap">
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            Untuk gadai BPKB Motor maksimal Rp50 juta, BPKB Mobil hingga Rp500 juta (maksimal 90% nilai taksiran kendaraan), dan Sertifikat Rumah (SHM/SHGB) hingga Rp5 miliar.
-          </div>
-        </div>
+      <div class="space-y-3">
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah Gadaikanku merupakan pemberi pinjaman langsung?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Bukan. Gadaikanku adalah layanan informasi dan penghubung yang membantu calon nasabah menyiapkan data awal serta menghubungkannya dengan perusahaan pembiayaan mitra.
+          </p>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Berapa lama proses pencairan dana?</span>
-            <span class="faq-chevron-wrap">
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            Persetujuan awal hanya membutuhkan waktu sekitar 30 menit setelah dokumen lengkap. Pencairan dana untuk BPKB kendaraan rata-rata selesai dalam 1 hari kerja.
-          </div>
-        </div>
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Berapa batas minimal tahun kendaraan untuk jaminan BPKB?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Untuk penyaringan awal, BPKB motor umumnya minimal tahun 2016 ke atas dan BPKB mobil minimal tahun 2013 ke atas. Ketentuan akhir mengikuti kebijakan masing-masing mitra.
+          </p>
+        </details>
 
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Apakah kendaraan atau rumah tetap bisa digunakan selama masa pinjaman?</span>
-            <span class="faq-chevron-wrap">
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            Ya, unit motor, mobil, maupun rumah tetap berada di tangan Anda dan dapat digunakan seperti biasa. Yang dijaminkan hanyalah dokumen BPKB atau Sertifikat asli.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Apakah ada potongan biaya administrasi saat pencairan?</span>
-            <span class="faq-chevron-wrap">
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer">
-            Dana yang disetujui cair penuh ke rekening Anda sesuai kesepakatan tanpa potongan tersembunyi.
-          </div>
-        </div>
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah konsultasi awal dikenakan biaya?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Tidak ada biaya konsultasi awal. Anda bisa berdiskusi terlebih dahulu mengenai kebutuhan dana dan pilihan produk sebelum memutuskan langkah berikutnya.
+          </p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- Bottom CTA -->
-  <section class="bottom-cta">
-    <svg class="atom-bg" width="240" height="220" viewBox="0 0 240 220" fill="none">
-      <ellipse cx="120" cy="110" rx="100" ry="36" transform="rotate(-30 120 110)" stroke="#fb923c" stroke-width="1.5"/>
-      <ellipse cx="120" cy="110" rx="100" ry="36" transform="rotate(30 120 110)" stroke="#fb923c" stroke-width="1.5"/>
-      <ellipse cx="120" cy="110" rx="100" ry="36" transform="rotate(90 120 110)" stroke="#fb923c" stroke-width="1.5"/>
-      <circle cx="120" cy="110" r="5" fill="#fb923c"/>
-    </svg>
-
-    <h2>Kepercayaan Anda, Komitmen Kami</h2>
-    <p>Konsultasikan kebutuhan dana Anda sekarang, gratis tanpa kewajiban mengajukan.</p>
-
-    <div class="bottom-cta-btns">
-      <a href="https://wa.me/6281277875321?text=Halo%20Gadaikanku%20Express,%20saya%20ingin%20konsultasi%20kebutuhan%20dana." target="_blank" class="btn-wa-primary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-        </svg>
-        Konsultasi via WhatsApp
-      </a>
-      <a href="tel:+6281277875321" class="btn-phone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        Hubungi Telepon
+  <!-- CTA & FOOTER -->
+  <section class="bg-pine-800 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-2xl font-extrabold">Siap mulai konsultasi awal?</h2>
+        <p class="text-stone-300 text-sm mt-1">Tim Gadaikanku siap membantu memberikan informasi awal.</p>
+      </div>
+      <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition shrink-0">
+        Hitung Estimasi Angsuran →
       </a>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <h4>Gadaikanku Express</h4>
-        <div class="sub">Solusi Pembiayaan</div>
-        <p>Solusi dana cepat dengan jaminan BPKB motor, BPKB mobil, dan sertifikat rumah. Proses mudah, bunga ringan, dana cair cepat.</p>
-        <p>Berizin dan diawasi oleh mitra pembiayaan resmi Otoritas Jasa Keuangan (OJK).</p>
+  <footer class="bg-pine-900 text-stone-400 py-12 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-6 space-y-2">
+        <p class="font-display font-extrabold text-base text-white tracking-tight">GADAIKANKU</p>
+        <p class="leading-relaxed max-w-md">
+          Layanan informasi & konsultasi awal pembiayaan. Keputusan akhir, suku bunga/margin, dan plafon berada pada mitra pembiayaan.
+        </p>
       </div>
-
-      <div class="footer-col">
-        <h5>PRODUK</h5>
-        <ul>
-          <li><a href="#produk">Gadai BPKB Motor</a></li>
-          <li><a href="#produk">Gadai BPKB Mobil</a></li>
-          <li><a href="#produk">Gadai Sertifikat Rumah</a></li>
-          <li><a href="#artikel" onclick="openModal('modalArtikel'); return false;">Blog Artikel</a></li>
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-bold text-white uppercase tracking-wider text-[11px]">Navigasi</p>
+        <ul class="space-y-1.5">
+          <li><a href="#produk" class="hover:text-white">Produk</a></li>
+          <li><a href="#kalkulator" class="hover:text-white">Kalkulator Angsuran</a></li>
+          <li><a href="#simulasi" class="hover:text-white">Simulasi Awal</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQ</a></li>
         </ul>
       </div>
-
-      <div class="footer-col">
-        <h5>NAVIGASI</h5>
-        <ul>
-          <li><a href="#keunggulan">Keunggulan Kami</a></li>
-          <li><a href="#simulasi">Simulasi Angsuran</a></li>
-          <li><a href="#cara-kerja">Cara Kerja</a></li>
-          <li><a href="#syarat">Syarat &amp; Dokumen</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>KONTAK</h5>
-        <ul>
-          <li>WhatsApp: <a href="https://wa.me/6281277875321" target="_blank" class="contact-highlight">+62 812-7787-5321</a></li>
-          <li>Email: <a href="mailto:gadaikankuexpress@gmail.com" class="contact-highlight">gadaikankuexpress@gmail.com</a></li>
-          <li>Senin–Sabtu, 08.00–20.00 WIB</li>
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-bold text-white uppercase tracking-wider text-[11px]">Kontak</p>
+        <ul class="space-y-1.5">
+          <li>
+            <a href="https://wa.me/6281277875321" target="_blank" rel="noopener" class="hover:text-white">
+              WhatsApp: 0812-7787-5321
+            </a>
+          </li>
+          <li><a href="#hubungi" class="hover:text-white">Formulir Konsultasi</a></li>
         </ul>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Artikel -->
-  <div id="modalArtikel" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modalArtikel')">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Artikel &amp; Edukasi Pembiayaan</h3>
-        <button class="icon-btn" onclick="closeModal('modalArtikel')">&times;</button>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:14px; font-size:0.9rem;">
-        <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
-          <strong>Tips Agar Pengajuan Gadai BPKB Langsung Disetujui</strong>
-          <p style="color:var(--muted); margin-top:4px;">Pastikan pajak kendaraan aktif atau lampirkan fotokopi STNK, KTP, dan bukti penghasilan terbaru agar proses survei berjalan cepat.</p>
-        </div>
-        <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
-          <strong>Perbedaan Gadai BPKB Mobil vs Sertifikat Rumah (SHM)</strong>
-          <p style="color:var(--muted); margin-top:4px;">BPKB mobil unggul di kecepatan pencairan 1 hari kerja, sedangkan SHM cocok untuk plafon besar hingga Rp5 miliar dengan tenor panjang.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Admin -->
-  <div id="modalAdmin" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modalAdmin')">
-    <div class="modal-card" style="max-width:400px;">
-      <div class="modal-head">
-        <h3>Login Admin Gadaikanku</h3>
-        <button class="icon-btn" onclick="closeModal('modalAdmin')">&times;</button>
-      </div>
-      <form onsubmit="event.preventDefault(); alert('Demo: Mode tampilan landing page aktif.'); closeModal('modalAdmin');" style="display:flex; flex-direction:column; gap:12px;">
-        <input type="text" placeholder="Username / Email Admin" required style="padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-        <input type="password" placeholder="Kata Sandi" required style="padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-        <button type="submit" class="btn-wa-primary" style="background:var(--primary); box-shadow:none;">Masuk Dashboard</button>
-      </form>
-    </div>
-  </div>
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/6281277875321?text=Halo%20Tim%20Gadaikanku%2C%20saya%20ingin%20konsultasi%20awal."
+     target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-50 bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 transition">
+    <span>WhatsApp</span>
+    <span>↗</span>
+  </a>
 
   <script>
-    const PRODUCT_CONFIG = {
-      motor: {
-        name: 'BPKB Motor',
-        min: 2000000,
-        max: 50000000,
-        step: 500000,
-        defaultVal: 20000000,
-        rate: 0.009,
-        tenors: [6, 12, 18, 24, 36],
-        defaultTenor: 24
-      },
-      mobil: {
-        name: 'BPKB Mobil',
-        min: 10000000,
-        max: 500000000,
-        step: 5000000,
-        defaultVal: 100000000,
-        rate: 0.01,
-        tenors: [12, 24, 36, 48, 60],
-        defaultTenor: 36
-      },
-      rumah: {
-        name: 'Sertifikat Rumah',
-        min: 50000000,
-        max: 5000000000,
-        step: 25000000,
-        defaultVal: 250000000,
-        rate: 0.0142,
-        tenors: [12, 24, 36, 60, 84],
-        defaultTenor: 60
-      }
+    const WA_NUMBER = '6281277875321';
+    const STORAGE_KEY = 'gadaikanku_excel_db_v3';
+    const PIN_PENGELOLA = 'gadaikanku2026';
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    function formatRp(n) {
+      const num = Math.round(Number(n) || 0);
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    // ==========================
+    // KALKULATOR ANGSURAN (CAPTURE 3)
+    // ==========================
+    let calcJaminanAktif = 'BPKB Motor';
+    let calcTenorAktif = 36;
+
+    // Estimasi bunga flat per bulan berdasarkan jenis jaminan
+    // Catatan: 27.500.000 / 36 + (27.500.000 * 0.009) = 763.889 + 247.500 = 1.011.389
+    const BUNGA_FLAT_BULANAN = {
+      'BPKB Motor': 0.009,      // 0.90% flat / bulan
+      'BPKB Mobil': 0.0075,     // 0.75% flat / bulan
+      'Sertifikat Rumah': 0.0065 // 0.65% flat / bulan
     };
 
-    let currentProduct = 'motor';
-    let currentAmount = 20000000;
-    let currentTenor = 24;
+    const calcSlider = document.getElementById('calcSlider');
+    const calcNominalInput = document.getElementById('calcNominalInput');
+    const calcNominalLabel = document.getElementById('calcNominalLabel');
+    const calcAngsuranHasil = document.getElementById('calcAngsuranHasil');
 
-    function formatRupiah(num) {
-      return 'Rp' + Math.round(num).toLocaleString('id-ID');
-    }
-
-    function setCalcProduct(type) {
-      currentProduct = type;
-      const cfg = PRODUCT_CONFIG[type];
-      document.querySelectorAll('.calc-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.type === type);
-      });
-
-      const slider = document.getElementById('loanSlider');
-      const input = document.getElementById('loanInput');
-      slider.min = cfg.min;
-      slider.max = cfg.max;
-      slider.step = cfg.step;
-      slider.value = cfg.defaultVal;
-      input.value = cfg.defaultVal;
-
-      currentAmount = cfg.defaultVal;
-      currentTenor = cfg.defaultTenor;
-
-      renderTenors();
-      updateCalculation();
-    }
-
-    function renderTenors() {
-      const cfg = PRODUCT_CONFIG[currentProduct];
-      const container = document.getElementById('tenorOptions');
-      container.innerHTML = '';
-      cfg.tenors.forEach(t => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tenor-btn' + (t === currentTenor ? ' active' : '');
-        btn.textContent = t + ' Bulan';
-        btn.onclick = () => {
-          currentTenor = t;
-          renderTenors();
-          updateCalculation();
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function syncFromSlider(val) {
-      currentAmount = Number(val);
-      document.getElementById('loanInput').value = currentAmount;
-      updateCalculation();
-    }
-
-    function syncFromInput(val) {
-      const parsed = Number(val);
-      currentAmount = isNaN(parsed) || parsed < 0 ? 0 : parsed;
-      const slider = document.getElementById('loanSlider');
-      slider.value = Math.min(Math.max(currentAmount, Number(slider.min)), Number(slider.max));
-      updateCalculation();
-    }
-
-    function updateCalculation() {
-      const cfg = PRODUCT_CONFIG[currentProduct];
-      document.getElementById('nominalLabel').textContent = formatRupiah(currentAmount);
-
-      let monthly = 0;
-      if (currentAmount > 0 && currentTenor > 0) {
-        const principal = currentAmount / currentTenor;
-        const interest = currentAmount * cfg.rate;
-        monthly = principal + interest;
+    function hitungKalkulator() {
+      const pokok = Math.max(0, Number(calcNominalInput.value) || 0);
+      calcNominalLabel.textContent = formatRp(pokok);
+      if (pokok <= 500000000) {
+        calcSlider.value = pokok;
       }
 
-      document.getElementById('monthlyInstallment').textContent = formatRupiah(monthly);
-
-      const msg = encodeURIComponent(
-        `Halo Gadaikanku Express, saya ingin mengajukan pinjaman:
-- Jaminan: ${cfg.name}
-- Nominal: ${formatRupiah(currentAmount)}
-- Tenor: ${currentTenor} Bulan
-- Estimasi Angsuran: ${formatRupiah(monthly)}/bulan`
-      );
-      document.getElementById('waApplyBtn').href = `https://wa.me/6281277875321?text=${msg}`;
+      const rate = BUNGA_FLAT_BULANAN[calcJaminanAktif] || 0.009;
+      const angsuran = (pokok / calcTenorAktif) + (pokok * rate);
+      calcAngsuranHasil.textContent = formatRp(angsuran);
     }
 
-    function selectProductAndScroll(type) {
-      setCalcProduct(type);
+    calcSlider.addEventListener('input', () => {
+      calcNominalInput.value = calcSlider.value;
+      hitungKalkulator();
+    });
+
+    calcNominalInput.addEventListener('input', hitungKalkulator);
+
+    document.querySelectorAll('.calc-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-tab').forEach(b => {
+          b.className = 'calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition';
+        });
+        btn.className = 'calc-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition';
+        calcJaminanAktif = btn.dataset.jaminan;
+        hitungKalkulator();
+      });
+    });
+
+    document.querySelectorAll('.tenor-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tenor-tab').forEach(b => {
+          b.className = 'tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition';
+        });
+        btn.className = 'tenor-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition';
+        calcTenorAktif = Number(btn.dataset.tenor) || 36;
+        hitungKalkulator();
+      });
+    });
+
+    function terapkanKalkulatorKeSimulasi() {
+      const pokok = Number(calcNominalInput.value) || 25000000;
+      const sJenisEl = document.getElementById('sJenis');
+      const sDanaEl = document.getElementById('sDana');
+      const sTenorEl = document.getElementById('sTenor');
+
+      sJenisEl.value = calcJaminanAktif;
+      sDanaEl.value = pokok;
+      sTenorEl.value = calcTenorAktif + ' bulan';
+      updateSimulasi();
+
       document.getElementById('simulasi').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function toggleFaq(btn) {
-      btn.parentElement.classList.toggle('open');
+    // ==========================
+    // SIMULASI AWAL
+    // ==========================
+    function setSimulasiJaminan(jenis) {
+      const el = document.getElementById('sJenis');
+      if (el) { el.value = jenis; updateSimulasi(); }
     }
 
-    function toggleDark() {
-      document.body.classList.toggle('dark');
+    function setHubungiProduk(produk) {
+      const el = document.getElementById('hProduk');
+      if (el) { el.value = produk; }
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('show');
+    const sJenis = document.getElementById('sJenis');
+    const sTahun = document.getElementById('sTahun');
+    const sDana = document.getElementById('sDana');
+    const sTenor = document.getElementById('sTenor');
+    const wrapTahunKendaraan = document.getElementById('wrapTahunKendaraan');
+
+    function updateSimulasi() {
+      document.getElementById('sDanaDisplay').textContent = formatRp(sDana.value);
+      document.getElementById('sTenorBadge').textContent = 'Tenor: ' + sTenor.value;
+
+      const jenis = sJenis.value;
+      const tahun = parseInt(sTahun.value, 10);
+      const cekEl = document.getElementById('sCekUnit');
+
+      if (jenis === 'Sertifikat Rumah') {
+        sTahun.required = false;
+        sTahun.value = '';
+        wrapTahunKendaraan.classList.add('opacity-50');
+        sTahun.disabled = true;
+        sTahun.placeholder = 'Tidak perlu untuk sertifikat';
+        cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
+        cekEl.textContent = '✓ Jaminan Sertifikat Rumah siap dikonsultasikan dengan tim.';
+        return;
+      } else {
+        sTahun.required = true;
+        sTahun.disabled = false;
+        wrapTahunKendaraan.classList.remove('opacity-50');
+        sTahun.placeholder = 'Contoh: 2019';
+      }
+
+      if (!jenis || !tahun) {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = 'Pilih jenis jaminan dan tahun kendaraan untuk memeriksa ketentuan awal.';
+        return;
+      }
+
+      const minThn = jenis === 'BPKB Motor' ? 2016 : 2013;
+      if (tahun >= minThn && tahun <= 2026) {
+        cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
+        cekEl.textContent = `✓ ${jenis} tahun ${tahun} memenuhi kriteria awal (min. ${minThn}).`;
+      } else {
+        cekEl.className = 'text-xs font-semibold text-amberWarm-600 pt-1';
+        cekEl.textContent = `• Ketentuan awal ${jenis} min. tahun ${minThn}. Tetap bisa dikonsultasikan.`;
+      }
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('show');
+    [sJenis, sTahun, sDana, sTenor].forEach(el => {
+      el.addEventListener('input', updateSimulasi);
+      el.addEventListener('change', updateSimulasi);
+    });
+
+    // ==========================
+    // PANEL PENGELOLA & EXCEL
+    // ==========================
+    function bukaPanelPengelola() {
+      const inputPin = prompt('Masukkan PIN pengelola:');
+      if (inputPin === null) return;
+      if (inputPin === PIN_PENGELOLA) {
+        const panel = document.getElementById('panel-pengelola');
+        panel.classList.remove('hidden');
+        renderTabel();
+        panel.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert('PIN salah.');
+      }
     }
 
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
+    function kunciPanelPengelola() {
+      document.getElementById('panel-pengelola').classList.add('hidden');
     }
 
-    setCalcProduct('motor');
+    function ambilDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function simpanDatabase(rows) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      renderTabel();
+    }
+
+    function tambahRecord(item) {
+      const rows = ambilDatabase();
+      rows.unshift({
+        id: Date.now() + Math.random(),
+        tanggal: new Date().toLocaleDateString('id-ID'),
+        ...item
+      });
+      simpanDatabase(rows);
+    }
+
+    function hapusRecord(id) {
+      const rows = ambilDatabase().filter(r => String(r.id) !== String(id));
+      simpanDatabase(rows);
+    }
+
+    function resetDatabase() {
+      if (confirm('Hapus semua data rekap di perangkat ini?')) {
+        simpanDatabase([]);
+      }
+    }
+
+    function tambahBarisManual() {
+      const nama = prompt('Nama calon nasabah:');
+      if (!nama) return;
+      const wa = prompt('Nomor WhatsApp:', '08');
+      const kota = prompt('Kota / Kabupaten:', 'Bogor');
+      const produk = prompt('Jenis Jaminan / Produk:', 'BPKB Motor');
+      const tahunUnit = prompt('Tahun Unit (isi - jika bukan kendaraan):', '2019');
+      const danaStr = prompt('Estimasi dana (angka saja):', '20000000');
+      const catatan = prompt('Tenor / Catatan:', '24 bulan');
+
+      tambahRecord({
+        sumber: 'Manual',
+        nama: nama.trim(),
+        wa: (wa || '-').trim(),
+        kota: (kota || '-').trim(),
+        produk: (produk || '-').trim(),
+        tahunUnit: (tahunUnit || '-').trim(),
+        dana: parseInt((danaStr || '0').replace(/\D/g, ''), 10) || 0,
+        catatan: (catatan || '-').trim()
+      });
+    }
+
+    function renderTabel() {
+      const rows = ambilDatabase();
+      const tbody = document.getElementById('bodyDatabase');
+      document.getElementById('statTotal').textContent = rows.length;
+      const totalDana = rows.reduce((acc, r) => acc + (Number(r.dana) || 0), 0);
+      document.getElementById('statDana').textContent = formatRp(totalDana);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="py-8 px-4 text-center text-inkMuted">
+              Belum ada data tersimpan di perangkat ini.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr class="hover:bg-canvas/80 transition">
+          <td class="py-3 px-4 font-medium">${idx + 1}</td>
+          <td class="py-3 px-4 whitespace-nowrap text-inkMuted">${escapeHtml(r.tanggal)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.sumber)}</td>
+          <td class="py-3 px-4 font-semibold text-pine-900">${escapeHtml(r.nama)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.wa)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.kota)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.produk)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.tahunUnit)}</td>
+          <td class="py-3 px-4 whitespace-nowrap font-semibold">${formatRp(r.dana)}</td>
+          <td class="py-3 px-4">${escapeHtml(r.catatan)}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="hapusRecord('${r.id}')" class="text-xs text-rose-600 hover:underline font-medium">
+              Hapus
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function exportKeExcel() {
+      const rows = ambilDatabase();
+      if (rows.length === 0) {
+        alert('Tidak ada data untuk di-export ke Excel.');
+        return;
+      }
+
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            th { background-color: #0F2A2E; color: #FFFFFF; font-weight: bold; padding: 8px; border: 1px solid #CBD5E1; }
+            td { padding: 7px; border: 1px solid #CBD5E1; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Sumber</th>
+                <th>Nama Lengkap</th>
+                <th>Nomor WhatsApp</th>
+                <th>Kota / Kabupaten</th>
+                <th>Jenis Jaminan / Produk</th>
+                <th>Tahun Unit</th>
+                <th>Estimasi Dana (Rp)</th>
+                <th>Tenor / Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${escapeHtml(r.tanggal)}</td>
+                  <td>${escapeHtml(r.sumber)}</td>
+                  <td>${escapeHtml(r.nama)}</td>
+                  <td>'${escapeHtml(r.wa)}</td>
+                  <td>${escapeHtml(r.kota)}</td>
+                  <td>${escapeHtml(r.produk)}</td>
+                  <td>${escapeHtml(r.tahunUnit)}</td>
+                  <td>${Number(r.dana) || 0}</td>
+                  <td>${escapeHtml(r.catatan)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </body>
+        </html>`;
+
+      const blob = new Blob([tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const tglFile = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Gadaikanku-Data-${tglFile}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Submit Form Simulasi -> simpan ke DB, buka WA, dan RESET form kembali kosong
+    document.getElementById('simForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formEl = e.target;
+      const nama = document.getElementById('sNama').value.trim();
+      const wa = document.getElementById('sWa').value.trim();
+      const jenis = sJenis.value;
+      const tahun = jenis === 'Sertifikat Rumah' ? '-' : (sTahun.value || '-');
+      const kota = document.getElementById('sKota').value.trim();
+      const danaNum = Number(sDana.value) || 0;
+      const tenor = sTenor.value;
+
+      tambahRecord({
+        sumber: 'Simulasi',
+        nama,
+        wa,
+        kota,
+        produk: jenis,
+        tahunUnit: tahun,
+        dana: danaNum,
+        catatan: tenor
+      });
+
+      const pesan =
+        `Halo Tim Gadaikanku, saya ingin konsultasi awal:%0A%0A` +
+        `• Nama: ${encodeURIComponent(nama)}%0A` +
+        `• No. WA: ${encodeURIComponent(wa)}%0A` +
+        `• Kota/Kabupaten: ${encodeURIComponent(kota)}%0A` +
+        `• Jenis Jaminan: ${encodeURIComponent(jenis)}%0A` +
+        (jenis !== 'Sertifikat Rumah' ? `• Tahun Unit: ${encodeURIComponent(tahun)}%0A` : '') +
+        `• Estimasi Dana: ${encodeURIComponent(formatRp(danaNum))}%0A` +
+        `• Tenor: ${encodeURIComponent(tenor)}%0A%0A` +
+        (jenis !== 'Sertifikat Rumah' ? `Saya akan melampirkan foto STNK kendaraan untuk pengecekan awal.` : `Mohon informasi proses konsultasi untuk agunan sertifikat rumah.`);
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
+
+      // Kembalikan form ke keadaan kosong
+      formEl.reset();
+      document.getElementById('sDana').value = '';
+      updateSimulasi();
+    });
+
+    // Submit Form Hubungi Kami -> simpan ke DB, buka WA, dan RESET form kembali kosong (Capture 1)
+    document.getElementById('hubForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formEl = e.target;
+      const nama = document.getElementById('hNama').value.trim();
+      const wa = document.getElementById('hWa').value.trim();
+      const kota = document.getElementById('hKota').value.trim();
+      const produk = document.getElementById('hProduk').value;
+      const danaRaw = document.getElementById('hDana').value.trim();
+      const danaNum = parseInt(danaRaw.replace(/\D/g, ''), 10) || 0;
+      const waktu = document.getElementById('hWaktu').value.trim() || '-';
+
+      tambahRecord({
+        sumber: 'Konsultasi',
+        nama,
+        wa,
+        kota,
+        produk,
+        tahunUnit: '-',
+        dana: danaNum,
+        catatan: 'Waktu: ' + waktu
+      });
+
+      const pesan =
+        `Halo Tim Gadaikanku, saya ingin berkonsultasi:%0A%0A` +
+        `• Nama: ${encodeURIComponent(nama)}%0A` +
+        `• No. WA: ${encodeURIComponent(wa)}%0A` +
+        `• Kota/Kabupaten: ${encodeURIComponent(kota)}%0A` +
+        `• Produk: ${encodeURIComponent(produk)}%0A` +
+        `• Estimasi Dana: ${encodeURIComponent(danaRaw || '-')}%0A` +
+        `• Waktu Dihubungi: ${encodeURIComponent(waktu)}`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
+
+      // Kembalikan form ke keadaan kosong
+      formEl.reset();
+    });
+
+    // Inisialisasi awal
+    hitungKalkulator();
+    updateSimulasi();
   </script>
 </body>
 </html>
