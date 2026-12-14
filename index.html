@@ -376,7 +376,7 @@
             • Pilih <strong>BPKB Motor</strong> atau <strong>BPKB Mobil</strong> untuk memunculkan pilihan <strong>Merk Kendaraan</strong> dan <strong>Type Kendaraan</strong>.<br>
             • Untuk jaminan <strong>Sertifikat Rumah</strong>, pilihan merk & type kendaraan tidak diperlukan.<br>
             • Hindari mengisi NIK, no. rekening, foto KTP, atau data sensitif di form awal.<br>
-            • Setelah klik tombol WhatsApp, formulir akan otomatis kembali kosong.
+            • Setelah klik tombol WhatsApp, estimasi dana dan formulir akan kembali kosong.
           </p>
         </div>
       </div>
@@ -389,12 +389,12 @@
           <form id="simForm" class="mt-6 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nama lengkap *</label>
-                <input type="text" id="sNama" required placeholder="Contoh: Budi Santoso"
+                <label for="sNama" class="block text-xs font-semibold text-pine-900 mb-1.5">Nama lengkap *</label>
+                <input type="text" id="sNama" required placeholder="Nama lengkap"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Nomor WhatsApp *</label>
+                <label for="sWa" class="block text-xs font-semibold text-pine-900 mb-1.5">Nomor WhatsApp *</label>
                 <input type="tel" id="sWa" required placeholder="08xxxxxxxxxx"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
@@ -402,7 +402,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Jenis jaminan *</label>
+                <label for="sJenis" class="block text-xs font-semibold text-pine-900 mb-1.5">Jenis jaminan *</label>
                 <select id="sJenis" required
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
                   <option value="">Pilih jenis jaminan</option>
@@ -412,7 +412,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
+                <label for="sKota" class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
                 <input type="text" id="sKota" required placeholder="Contoh: Bogor"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
@@ -438,12 +438,12 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi dana (Rp)</label>
+                <label for="sDana" class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi dana (Rp)</label>
                 <input type="number" id="sDana" value="25000000" min="1000000" step="500000"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor</label>
+                <label for="sTenor" class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor</label>
                 <select id="sTenor"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
                   <option value="12 bulan">12 bulan</option>
@@ -455,8 +455,14 @@
               </div>
               <div>
                 <label for="sWaktu" class="block text-xs font-semibold text-pine-900 mb-1.5">Waktu dihubungi (opsional)</label>
-                <input type="text" id="sWaktu" placeholder="Contoh: Siang 13.00 - 15.00"
-                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+                <select id="sWaktu"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih waktu</option>
+                  <option value="Pagi">Pagi</option>
+                  <option value="Siang">Siang</option>
+                  <option value="Sore">Sore</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
               </div>
             </div>
 
@@ -595,33 +601,43 @@
       </div>
 
       <div class="space-y-3">
-        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
           <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
-            <span>Apakah FINMATE merupakan pemberi pinjaman langsung?</span>
+            <span>Apakah Finmate merupakan perusahaan pemberi pinjaman?</span>
             <span class="chev text-xs text-inkMuted transition-transform">▸</span>
           </summary>
           <p class="text-inkMuted text-sm mt-3 leading-relaxed">
-            Bukan. FINMATE adalah layanan informasi dan penghubung yang membantu calon nasabah menyiapkan data awal serta menghubungkannya dengan perusahaan pembiayaan mitra.
+            Bukan. Finmate berperan sebagai brand pemasaran dan penghubung calon nasabah dengan perusahaan pembiayaan mitra. Pembiayaan diproses oleh mitra yang relevan.
           </p>
         </details>
 
-        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
           <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
-            <span>Jenis jaminan apa saja yang bisa dikonsultasikan?</span>
+            <span>Apakah pengajuan melalui Finmate pasti disetujui?</span>
             <span class="chev text-xs text-inkMuted transition-transform">▸</span>
           </summary>
           <p class="text-inkMuted text-sm mt-3 leading-relaxed">
-            Anda dapat berkonsultasi untuk jaminan BPKB Motor, BPKB Mobil, maupun Sertifikat Rumah sesuai kebutuhan dana Anda.
+            Tidak. Persetujuan, plafon, tenor, bunga atau margin, biaya, dan pencairan sepenuhnya mengikuti analisis serta kebijakan mitra pembiayaan.
           </p>
         </details>
 
-        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
           <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
             <span>Apakah konsultasi awal dikenakan biaya?</span>
             <span class="chev text-xs text-inkMuted transition-transform">▸</span>
           </summary>
           <p class="text-inkMuted text-sm mt-3 leading-relaxed">
-            Tidak ada biaya konsultasi awal. Anda bisa berdiskusi terlebih dahulu mengenai kebutuhan dana dan pilihan produk sebelum memutuskan langkah berikutnya.
+            Silakan konfirmasikan ketentuan konsultasi kepada tim Finmate. Jangan melakukan pembayaran kepada pihak yang tidak dapat diverifikasi.
+          </p>
+        </details>
+
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah Finmate melayani seluruh Indonesia?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Finmate menargetkan calon nasabah dari seluruh Indonesia. Ketersediaan produk tetap bergantung pada cakupan layanan masing-masing mitra pembiayaan.
           </p>
         </details>
       </div>
@@ -929,7 +945,7 @@
       const type = prompt('Type Kendaraan (isi - jika bukan kendaraan):', 'NMAX');
       const danaStr = prompt('Estimasi dana (angka saja):', '20000000');
       const tenor = prompt('Tenor:', '24 bulan');
-      const waktu = prompt('Waktu dihubungi:', 'Siang 13.00 - 15.00');
+      const waktu = prompt('Waktu dihubungi (Pagi / Siang / Sore / Flexible):', 'Siang');
 
       tambahRecord({
         nama: nama.trim(),
@@ -1018,10 +1034,6 @@
         return;
       }
 
-      // Kolom pada Rekap Data:
-      // A=No, B=Tanggal, C=Nama Lengkap, D=Nomor WhatsApp, E=Kota / Kabupaten,
-      // F=Jenis Jaminan, G=Merk Kendaraan, H=Type Kendaraan, I=Estimasi Dana,
-      // J=Tenor, K=Waktu Dihubungi
       const dataStartRow = 5;
       const dataEndRow = dataStartRow + rows.length - 1;
 
@@ -1264,7 +1276,7 @@
       window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
 
       formEl.reset();
-      document.getElementById('sDana').value = '';
+      sDana.value = '';
       handleJenisChange();
     });
 
