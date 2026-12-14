@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gadaikanku — Solusi Pembiayaan & Konsultasi Terarah</title>
+  <title>FINMATE — Solusi Pembiayaan & Konsultasi Terarah</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,9 +49,11 @@
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] summary .chev { transform: rotate(90deg); }
-    input[type="range"] {
-      accent-color: #D99B26;
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    .modal-pop { animation: modalPop 0.18s ease-out forwards; }
   </style>
 </head>
 <body class="bg-canvas text-ink font-sans antialiased selection:bg-amberWarm-100 selection:text-pine-900">
@@ -66,12 +68,12 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-pine-900 flex items-center justify-center relative shadow-sm">
-          <span class="font-display font-extrabold text-lg text-white">G</span>
+          <span class="font-display font-extrabold text-lg text-white">F</span>
           <span class="w-2 h-2 rounded-full bg-amberWarm-500 absolute top-2 right-2"></span>
         </div>
         <div>
           <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-pine-900 block leading-none">
-            GADAIKANKU
+            FINMATE
           </span>
           <span class="text-[11px] font-medium text-inkMuted tracking-wider uppercase">Pembiayaan</span>
         </div>
@@ -80,18 +82,20 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-inkMuted">
         <a href="#produk" class="hover:text-pine-900 transition">Produk</a>
         <a href="#cara-kerja" class="hover:text-pine-900 transition">Cara Kerja</a>
-        <a href="#kalkulator" class="hover:text-pine-900 transition">Kalkulator</a>
         <a href="#simulasi" class="hover:text-pine-900 transition">Simulasi</a>
         <a href="#tentang" class="hover:text-pine-900 transition">Tentang</a>
         <a href="#faq" class="hover:text-pine-900 transition">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="bukaPanelPengelola()" class="text-xs font-semibold text-inkMuted hover:text-pine-900 px-3 py-2 rounded-xl border border-stone-200 bg-white transition">
-          Pengelola
+        <button onclick="bukaModalPin()" class="text-xs font-semibold text-inkMuted hover:text-pine-900 px-3 py-2 rounded-xl border border-stone-200 bg-white transition inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-pine-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Pengelola</span>
         </button>
-        <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition">
-          Hitung Angsuran
+        <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition">
+          Mulai Simulasi
         </a>
         <button id="menuBtn" class="md:hidden p-2 rounded-xl border border-stone-200 bg-white text-ink" aria-label="Buka menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -104,13 +108,65 @@
     <div id="mobileNav" class="hidden md:hidden bg-white border-b border-stone-200 px-4 py-3 space-y-2 text-sm font-medium text-inkMuted">
       <a href="#produk" class="block py-1.5 hover:text-pine-900">Produk</a>
       <a href="#cara-kerja" class="block py-1.5 hover:text-pine-900">Cara Kerja</a>
-      <a href="#kalkulator" class="block py-1.5 hover:text-pine-900">Kalkulator</a>
       <a href="#simulasi" class="block py-1.5 hover:text-pine-900">Simulasi</a>
       <a href="#tentang" class="block py-1.5 hover:text-pine-900">Tentang</a>
       <a href="#faq" class="block py-1.5 hover:text-pine-900">FAQ</a>
-      <button onclick="bukaPanelPengelola()" class="block w-full text-left py-1.5 text-pine-900 font-semibold">Akses Pengelola</button>
+      <button onclick="bukaModalPin()" class="block w-full text-left py-1.5 text-pine-900 font-semibold">Akses Pengelola</button>
     </div>
   </header>
+
+  <!-- MODAL POPUP PIN PENGELOLA -->
+  <div id="modalPin" class="fixed inset-0 z-50 hidden items-center justify-center bg-pine-900/60 backdrop-blur-xs p-4">
+    <div class="modal-pop w-full max-w-sm rounded-3xl bg-surface border border-stone-200 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-pine-900 to-pine-800 px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-amberWarm-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-amberWarm-500">FINMATE Portal</p>
+            <h3 class="font-display font-bold text-base leading-tight">Akses Pengelola</h3>
+          </div>
+        </div>
+        <button type="button" onclick="tutupModalPin()" class="text-stone-300 hover:text-white p-1 rounded-lg transition" aria-label="Tutup modal">
+          ✕
+        </button>
+      </div>
+
+      <form id="formPin" class="p-6 space-y-4">
+        <p class="text-xs text-inkMuted leading-relaxed">
+          Masukkan kode akses pengelola untuk membuka rekap data dan mengunduh laporan Excel multi-sheet.
+        </p>
+
+        <div>
+          <label for="inputPinPengelola" class="block text-xs font-semibold text-pine-900 mb-1.5">PIN Pengelola</label>
+          <div class="relative flex items-center">
+            <input type="password" id="inputPinPengelola" required autocomplete="off" placeholder="Masukkan PIN..."
+              class="w-full pr-11 pl-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm text-ink focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            <button type="button" onclick="toggleLihatPin()" class="absolute right-3 text-xs font-semibold text-inkMuted hover:text-pine-900 px-1.5 py-1">
+              <span id="labelLihatPin">Lihat</span>
+            </button>
+          </div>
+          <p id="pesanErrorPin" class="hidden text-xs font-medium text-rose-600 mt-1.5">
+            PIN tidak sesuai. Silakan coba kembali.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" onclick="tutupModalPin()"
+            class="w-1/3 py-3 rounded-xl border border-stone-200 text-xs font-semibold text-inkMuted hover:bg-stone-50 transition">
+            Batal
+          </button>
+          <button type="submit"
+            class="w-2/3 py-3 rounded-xl bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 text-xs sm:text-sm font-bold shadow-sm transition">
+            Buka Rekap →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- HERO -->
   <section class="pt-12 pb-16 sm:pt-16 sm:pb-24">
@@ -125,11 +181,11 @@
             Solusi pembiayaan yang tenang, jelas, dan terarah.
           </h1>
           <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl">
-            Gadaikanku membantu merapikan kebutuhan dana awal Anda dan menghubungkannya dengan opsi pembiayaan mitra secara transparan—tanpa tekanan dan tanpa biaya konsultasi awal.
+            FINMATE membantu merapikan kebutuhan dana awal Anda dan menghubungkannya dengan opsi pembiayaan mitra secara transparan—tanpa tekanan dan tanpa biaya konsultasi awal.
           </p>
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2">
-              Hitung Estimasi Angsuran <span>→</span>
+            <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+              Hitung Kebutuhan Awal <span>→</span>
             </a>
             <a href="#produk" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition">
               Lihat Pilihan Produk
@@ -152,11 +208,11 @@
             <div class="space-y-3 text-sm">
               <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
                 <span class="text-stone-300">BPKB Motor</span>
-                <span class="font-semibold text-amberWarm-100">Min. Tahun 2016</span>
+                <span class="font-semibold text-amberWarm-100">Jaminan Kendaraan</span>
               </div>
               <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
                 <span class="text-stone-300">BPKB Mobil</span>
-                <span class="font-semibold text-amberWarm-100">Min. Tahun 2013</span>
+                <span class="font-semibold text-amberWarm-100">Jaminan Kendaraan</span>
               </div>
               <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
                 <span class="text-stone-300">Multiguna Properti</span>
@@ -166,7 +222,7 @@
 
             <div class="pt-1 flex items-center justify-between text-xs text-stone-300 border-t border-white/10">
               <span>Layanan WhatsApp Aktif</span>
-              <span class="font-semibold text-white">0812-7787-5321</span>
+              <span class="font-semibold text-white">+62 895-6227-04115</span>
             </div>
           </div>
         </div>
@@ -251,109 +307,8 @@
     </div>
   </section>
 
-  <!-- KALKULATOR ESTIMASI ANGSURAN (CAPTURE 3) -->
-  <section id="kalkulator" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Simulasi Cicilan</span>
-        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
-          Estimasi Angsuran per Bulan
-        </h2>
-        <p class="text-inkMuted text-sm mt-2">
-          Pilih jenis jaminan, atur nominal pinjaman, dan pilih tenor untuk melihat perkiraan angsuran bulanan.
-        </p>
-      </div>
-
-      <div class="bg-surface rounded-3xl p-6 sm:p-9 border border-stone-200/90 shadow-soft space-y-7">
-        <!-- Tab Pilihan Jaminan -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5" id="calcJaminanTabs">
-          <button type="button" data-jaminan="BPKB Motor"
-            class="calc-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition">
-            BPKB Motor
-          </button>
-          <button type="button" data-jaminan="BPKB Mobil"
-            class="calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
-            BPKB Mobil
-          </button>
-          <button type="button" data-jaminan="Sertifikat Rumah"
-            class="calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
-            Sertifikat Rumah
-          </button>
-        </div>
-
-        <!-- Nominal Pinjaman Slider & Input -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <label for="calcSlider" class="text-xs sm:text-sm font-medium text-inkMuted">Nominal Pinjaman:</label>
-            <span id="calcNominalLabel" class="font-display text-lg sm:text-xl font-extrabold text-pine-900">
-              Rp 27.500.000
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div class="sm:col-span-8">
-              <input type="range" id="calcSlider" min="2000000" max="500000000" step="500000" value="27500000"
-                class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-inkMuted mt-1">
-                <span>Rp 2 Jt</span>
-                <span>Rp 250 Jt</span>
-                <span>Rp 500 Jt</span>
-              </div>
-            </div>
-            <div class="sm:col-span-4">
-              <div class="flex items-center rounded-xl border border-stone-200 bg-canvas px-3.5 py-2.5 focus-within:border-pine-700 focus-within:bg-white">
-                <span class="text-xs font-semibold text-inkMuted mr-2">Rp</span>
-                <input type="number" id="calcNominalInput" min="1000000" max="1000000000" step="500000" value="27500000"
-                  class="w-full bg-transparent text-sm font-bold text-pine-900 focus:outline-none text-right" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tenor Bulan -->
-        <div class="space-y-2.5">
-          <p class="text-xs sm:text-sm font-medium text-inkMuted">Tenor (bulan):</p>
-          <div class="flex flex-wrap items-center gap-2.5" id="calcTenorTabs">
-            <button type="button" data-tenor="12"
-              class="tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
-              12 bln
-            </button>
-            <button type="button" data-tenor="24"
-              class="tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition">
-              24 bln
-            </button>
-            <button type="button" data-tenor="36"
-              class="tenor-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition">
-              36 bln
-            </button>
-          </div>
-        </div>
-
-        <!-- Kotak Hasil Angsuran -->
-        <div class="rounded-2xl border border-stone-200/90 bg-canvas p-6 text-center space-y-1.5">
-          <p class="text-[11px] font-bold uppercase tracking-widest text-inkMuted">ANGSURAN PER BULAN</p>
-          <p id="calcAngsuranHasil" class="font-display text-3xl sm:text-4xl font-extrabold text-amberWarm-600">
-            Rp 1.011.389
-          </p>
-        </div>
-
-        <p class="text-center text-xs text-inkMuted">
-          *Estimasi bunga flat sesuai jenis jaminan. Nilai akhir berdasarkan verifikasi aset dan ketentuan mitra pembiayaan.
-        </p>
-
-        <div class="flex justify-center">
-          <button type="button" onclick="terapkanKalkulatorKeSimulasi()"
-            class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-8 py-4 rounded-xl shadow-sm transition inline-flex items-center gap-2">
-            <span>Ajukan Pinjaman Sekarang</span>
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CARA KERJA -->
-  <section id="cara-kerja" class="py-16 sm:py-20">
+  <section id="cara-kerja" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5 space-y-4">
         <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Alur Sederhana</span>
@@ -380,9 +335,9 @@
         </div>
         <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
           <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 02</span>
-          <h3 class="font-display font-bold text-pine-900 mt-1">Catat nominal & tenor</h3>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Pilih merk & type unit</h3>
           <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
-            Isi estimasi dana dan rencana tenor untuk menyiapkan ringkasan konsultasi.
+            Pilih merk dan type kendaraan sesuai BPKB/STNK serta estimasi dana dan tenor.
           </p>
         </div>
         <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
@@ -404,7 +359,7 @@
   </section>
 
   <!-- SIMULASI & KONSULTASI AWAL -->
-  <section id="simulasi" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+  <section id="simulasi" class="py-16 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
         <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Simulasi Awal</span>
@@ -412,14 +367,14 @@
           Rencanakan kebutuhan dana Anda
         </h2>
         <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
-          Lengkapi formulir ini untuk mencatat jenis jaminan, estimasi dana, serta rencana tenor sebelum terhubung langsung ke WhatsApp tim kami.
+          Lengkapi formulir ini untuk mencatat jenis jaminan, merk & type kendaraan, estimasi dana, serta rencana tenor sebelum terhubung ke WhatsApp.
         </p>
 
-        <div class="rounded-2xl bg-surface border border-stone-200/80 p-5 space-y-2">
+        <div class="rounded-2xl bg-surfaceSoft border border-stone-200/80 p-5 space-y-2">
           <p class="text-xs font-bold text-pine-900">Catatan Penting</p>
           <p class="text-xs text-inkMuted leading-relaxed">
-            • Kriteria awal kendaraan: BPKB Motor min. tahun <strong>2016</strong>; BPKB Mobil min. tahun <strong>2013</strong>.<br>
-            • Untuk jaminan <strong>Sertifikat Rumah</strong>, kolom tahun kendaraan tidak wajib diisi.<br>
+            • Pilih <strong>BPKB Motor</strong> atau <strong>BPKB Mobil</strong> untuk memunculkan pilihan <strong>Merk Kendaraan</strong> dan <strong>Type Kendaraan</strong>.<br>
+            • Untuk jaminan <strong>Sertifikat Rumah</strong>, pilihan merk & type kendaraan tidak diperlukan.<br>
             • Setelah klik tombol WhatsApp, formulir akan otomatis kembali kosong.
           </p>
         </div>
@@ -455,36 +410,48 @@
                   <option value="Sertifikat Rumah">Sertifikat Rumah</option>
                 </select>
               </div>
-              <div id="wrapTahunKendaraan">
-                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Tahun kendaraan <span id="lblTahunReq">*</span></label>
-                <input type="number" id="sTahun" required placeholder="Contoh: 2019" min="1995" max="2026"
-                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
                 <input type="text" id="sKota" required placeholder="Contoh: Bogor"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
+            </div>
+
+            <!-- DROPDOWN MERK & TYPE KENDARAAN -->
+            <div id="blokKendaraan" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sMerk" class="block text-xs font-semibold text-pine-900 mb-1.5">Merk Kendaraan <span id="wajibMerk">*</span></label>
+                <select id="sMerk"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih jenis jaminan dulu</option>
+                </select>
+              </div>
+              <div>
+                <label for="sType" class="block text-xs font-semibold text-pine-900 mb-1.5">Type Kendaraan <span id="wajibType">*</span></label>
+                <select id="sType"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih merk kendaraan dulu</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi dana dibutuhkan (Rp)</label>
                 <input type="number" id="sDana" value="25000000" min="1000000" step="500000"
                   class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
               </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor konsultasi</label>
-              <select id="sTenor"
-                class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
-                <option value="12 bulan">12 bulan</option>
-                <option value="18 bulan">18 bulan</option>
-                <option value="24 bulan" selected>24 bulan</option>
-                <option value="36 bulan">36 bulan</option>
-                <option value="48 bulan">48 bulan</option>
-              </select>
+              <div>
+                <label class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor konsultasi</label>
+                <select id="sTenor"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="12 bulan">12 bulan</option>
+                  <option value="18 bulan">18 bulan</option>
+                  <option value="24 bulan" selected>24 bulan</option>
+                  <option value="36 bulan">36 bulan</option>
+                  <option value="48 bulan">48 bulan</option>
+                </select>
+              </div>
             </div>
 
             <div class="rounded-2xl bg-surfaceSoft border border-stone-200/80 p-5 space-y-1">
@@ -496,12 +463,12 @@
                 Rp 25.000.000
               </p>
               <p id="sCekUnit" class="text-xs text-inkMuted pt-1">
-                Pilih jenis jaminan untuk memeriksa ketentuan awal.
+                Pilih jenis jaminan, merk, dan type unit untuk ringkasan awal.
               </p>
             </div>
 
             <p class="text-xs text-inkMuted leading-relaxed">
-              Setelah WhatsApp terbuka, kirim pesan otomatis lalu lampirkan <strong>foto STNK kendaraan</strong> (untuk jaminan BPKB) agar tim Gadaikanku dapat melakukan pengecekan awal.
+              Setelah WhatsApp terbuka, kirim pesan otomatis lalu lampirkan <strong>foto STNK kendaraan</strong> (untuk jaminan BPKB) agar tim FINMATE dapat melakukan pengecekan awal.
             </p>
 
             <button type="submit"
@@ -515,20 +482,20 @@
   </section>
 
   <!-- TENTANG -->
-  <section id="tentang" class="py-16 sm:py-20">
+  <section id="tentang" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
-      <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Tentang Gadaikanku</span>
+      <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Tentang FINMATE</span>
       <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900">
         Penghubung informasi pembiayaan yang jujur & jelas
       </h2>
       <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
-        Gadaikanku berperan sebagai layanan informasi dan penghubung awal calon nasabah dengan perusahaan pembiayaan mitra. Kami tidak memberikan janji persetujuan instan dan selalu mengedepankan kejelasan informasi serta persetujuan calon nasabah sebelum data diteruskan.
+        FINMATE berperan sebagai layanan informasi dan penghubung awal calon nasabah dengan perusahaan pembiayaan mitra. Kami tidak memberikan janji persetujuan instan dan selalu mengedepankan kejelasan informasi serta persetujuan calon nasabah sebelum data diteruskan.
       </p>
     </div>
   </section>
 
   <!-- HUBUNGI KAMI -->
-  <section id="hubungi" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+  <section id="hubungi" class="py-16 sm:py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Hubungi Kami</span>
@@ -584,7 +551,7 @@
           <label class="flex items-start gap-3 text-xs text-inkMuted leading-relaxed cursor-pointer pt-1">
             <input type="checkbox" id="hSetuju" required class="mt-0.5 rounded border-stone-300 text-pine-900 focus:ring-pine-700" />
             <span>
-              Saya menyetujui untuk dihubungi oleh Gadaikanku terkait konsultasi ini dan memahami bahwa informasi saya hanya diteruskan kepada mitra pembiayaan setelah ada persetujuan.
+              Saya menyetujui untuk dihubungi oleh FINMATE terkait konsultasi ini dan memahami bahwa informasi saya hanya diteruskan kepada mitra pembiayaan setelah ada persetujuan.
             </span>
           </label>
 
@@ -603,23 +570,23 @@
   </section>
 
   <!-- PANEL KHUSUS PENGELOLA (TERSEMBUNYI DARI NASABAH) -->
-  <section id="panel-pengelola" class="hidden py-14 bg-amberWarm-100/60 border-b border-amberWarm-500/30">
+  <section id="panel-pengelola" class="hidden py-14 bg-amberWarm-100/60 border-y border-amberWarm-500/30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-amberWarm-600">Khusus Pengelola (Tersembunyi dari Publik)</span>
           <h2 class="font-display text-2xl font-extrabold text-pine-900 mt-1">
-            Rekap Data & Export Excel
+            Rekap Data & Export Excel (2 Sheet + Rumus)
           </h2>
           <p class="text-inkMuted text-xs sm:text-sm mt-1">
-            Panel ini hanya terbuka saat PIN pengelola dimasukkan dan otomatis disembunyikan kembali saat dikunci.
+            File Excel (.xls) otomatis berisi sheet <strong>Rekap Data</strong> (dengan Merk & Type Kendaraan + rumus SUM) dan <strong>Ringkasan Statistik</strong>.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportKeExcel()"
+          <button onclick="exportKeExcelCanggih()"
             class="bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
-            ⬇ Download Excel (.xls)
+            ⬇ Download Excel Pro (.xls)
           </button>
           <button onclick="tambahBarisManual()"
             class="bg-white hover:bg-stone-50 text-pine-900 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
@@ -636,7 +603,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+      <!-- Filter & Statistik -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-5">
         <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
           <p class="text-xs text-inkMuted">Total Data Tercatat</p>
           <p id="statTotal" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">0</p>
@@ -644,6 +612,11 @@
         <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
           <p class="text-xs text-inkMuted">Total Estimasi Dana</p>
           <p id="statDana" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">Rp 0</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80 sm:col-span-2 flex flex-col justify-center">
+          <label for="filterTabel" class="text-xs text-inkMuted mb-1">Cari cepat (nama, kota, merk, type)</label>
+          <input type="text" id="filterTabel" oninput="renderTabel()" placeholder="Ketik kata kunci..."
+            class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-stone-200 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pine-700" />
         </div>
       </div>
 
@@ -659,7 +632,8 @@
                 <th class="py-3 px-4 font-semibold">WhatsApp</th>
                 <th class="py-3 px-4 font-semibold">Kota / Kabupaten</th>
                 <th class="py-3 px-4 font-semibold">Jenis Jaminan / Produk</th>
-                <th class="py-3 px-4 font-semibold">Tahun Unit</th>
+                <th class="py-3 px-4 font-semibold">Merk Kendaraan</th>
+                <th class="py-3 px-4 font-semibold">Type Kendaraan</th>
                 <th class="py-3 px-4 font-semibold">Estimasi Dana</th>
                 <th class="py-3 px-4 font-semibold">Tenor / Catatan</th>
                 <th class="py-3 px-4 font-semibold text-center">Aksi</th>
@@ -685,21 +659,21 @@
       <div class="space-y-3">
         <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
-            <span>Apakah Gadaikanku merupakan pemberi pinjaman langsung?</span>
+            <span>Apakah FINMATE merupakan pemberi pinjaman langsung?</span>
             <span class="chev text-xs text-inkMuted transition-transform">▸</span>
           </summary>
           <p class="text-inkMuted text-sm mt-3 leading-relaxed">
-            Bukan. Gadaikanku adalah layanan informasi dan penghubung yang membantu calon nasabah menyiapkan data awal serta menghubungkannya dengan perusahaan pembiayaan mitra.
+            Bukan. FINMATE adalah layanan informasi dan penghubung yang membantu calon nasabah menyiapkan data awal serta menghubungkannya dengan perusahaan pembiayaan mitra.
           </p>
         </details>
 
         <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4">
           <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
-            <span>Berapa batas minimal tahun kendaraan untuk jaminan BPKB?</span>
+            <span>Jenis jaminan apa saja yang bisa dikonsultasikan?</span>
             <span class="chev text-xs text-inkMuted transition-transform">▸</span>
           </summary>
           <p class="text-inkMuted text-sm mt-3 leading-relaxed">
-            Untuk penyaringan awal, BPKB motor umumnya minimal tahun 2016 ke atas dan BPKB mobil minimal tahun 2013 ke atas. Ketentuan akhir mengikuti kebijakan masing-masing mitra.
+            Anda dapat berkonsultasi untuk jaminan BPKB Motor, BPKB Mobil, maupun Sertifikat Rumah sesuai kebutuhan dana Anda.
           </p>
         </details>
 
@@ -721,10 +695,10 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <h2 class="font-display text-2xl font-extrabold">Siap mulai konsultasi awal?</h2>
-        <p class="text-stone-300 text-sm mt-1">Tim Gadaikanku siap membantu memberikan informasi awal.</p>
+        <p class="text-stone-300 text-sm mt-1">Tim FINMATE siap membantu memberikan informasi awal.</p>
       </div>
-      <a href="#kalkulator" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition shrink-0">
-        Hitung Estimasi Angsuran →
+      <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition shrink-0">
+        Mulai Simulasi Awal →
       </a>
     </div>
   </section>
@@ -732,7 +706,7 @@
   <footer class="bg-pine-900 text-stone-400 py-12 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-6 space-y-2">
-        <p class="font-display font-extrabold text-base text-white tracking-tight">GADAIKANKU</p>
+        <p class="font-display font-extrabold text-base text-white tracking-tight">FINMATE</p>
         <p class="leading-relaxed max-w-md">
           Layanan informasi & konsultasi awal pembiayaan. Keputusan akhir, suku bunga/margin, dan plafon berada pada mitra pembiayaan.
         </p>
@@ -741,7 +715,6 @@
         <p class="font-bold text-white uppercase tracking-wider text-[11px]">Navigasi</p>
         <ul class="space-y-1.5">
           <li><a href="#produk" class="hover:text-white">Produk</a></li>
-          <li><a href="#kalkulator" class="hover:text-white">Kalkulator Angsuran</a></li>
           <li><a href="#simulasi" class="hover:text-white">Simulasi Awal</a></li>
           <li><a href="#faq" class="hover:text-white">FAQ</a></li>
         </ul>
@@ -750,8 +723,8 @@
         <p class="font-bold text-white uppercase tracking-wider text-[11px]">Kontak</p>
         <ul class="space-y-1.5">
           <li>
-            <a href="https://wa.me/6281277875321" target="_blank" rel="noopener" class="hover:text-white">
-              WhatsApp: 0812-7787-5321
+            <a href="https://wa.me/62895622704115" target="_blank" rel="noopener" class="hover:text-white">
+              WhatsApp: +62 895-6227-04115
             </a>
           </li>
           <li><a href="#hubungi" class="hover:text-white">Formulir Konsultasi</a></li>
@@ -761,7 +734,7 @@
   </footer>
 
   <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/6281277875321?text=Halo%20Tim%20Gadaikanku%2C%20saya%20ingin%20konsultasi%20awal."
+  <a href="https://wa.me/62895622704115?text=Halo%20Tim%20FINMATE%2C%20saya%20ingin%20konsultasi%20awal."
      target="_blank" rel="noopener"
      class="fixed bottom-5 right-5 z-50 bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 transition">
     <span>WhatsApp</span>
@@ -769,9 +742,31 @@
   </a>
 
   <script>
-    const WA_NUMBER = '6281277875321';
-    const STORAGE_KEY = 'gadaikanku_excel_db_v3';
-    const PIN_PENGELOLA = 'gadaikanku2026';
+    const WA_NUMBER = '62895622704115';
+    const STORAGE_KEY = 'finmate_excel_db_v3';
+    const PIN_PENGELOLA = 'finmate';
+
+    // Daftar Merk -> Type Kendaraan (Dropdown Bertingkat)
+    const DATA_KENDARAAN = {
+      'BPKB Motor': {
+        'Honda': ['Beat', 'Vario 125', 'Vario 150', 'Vario 160', 'PCX 160', 'ADV 160', 'Scoopy', 'Genio', 'CB150R', 'CRF150L', 'Lainnya'],
+        'Yamaha': ['NMAX', 'Aerox 155', 'Lexi', 'XMAX', 'Fazzio', 'Filano', 'Mio M3', 'FreeGo', 'Vixion', 'R15', 'Lainnya'],
+        'Suzuki': ['Address', 'Nex II', 'Satria F150', 'GSX-R150', 'Burgman Street', 'Lainnya'],
+        'Kawasaki': ['KLX 150', 'D-Tracker', 'W175', 'Ninja 250', 'Lainnya'],
+        'Vespa': ['LX 125', 'S 125', 'Sprint 150', 'Primavera 150', 'GTS 150', 'Lainnya'],
+        'Lainnya': ['Tipe Lainnya']
+      },
+      'BPKB Mobil': {
+        'Toyota': ['Avanza', 'Veloz', 'Calya', 'Innova', 'Innova Zenix', 'Fortuner', 'Rush', 'Agya', 'Yaris', 'Raize', 'Lainnya'],
+        'Daihatsu': ['Xenia', 'Sigra', 'Terios', 'Ayla', 'Rocky', 'Gran Max', 'Luxio', 'Lainnya'],
+        'Honda': ['Brio', 'Mobilio', 'BR-V', 'HR-V', 'CR-V', 'Jazz', 'City Hatchback', 'Lainnya'],
+        'Mitsubishi': ['Xpander', 'Xpander Cross', 'Pajero Sport', 'L300', 'Triton', 'Lainnya'],
+        'Suzuki': ['Ertiga', 'XL7', 'Carry Pick Up', 'Baleno', 'Ignis', 'Lainnya'],
+        'Wuling': ['Confero', 'Cortez', 'Almaz', 'Air EV', 'Binguo EV', 'Lainnya'],
+        'Hyundai': ['Creta', 'Stargazer', 'Palisade', 'Ioniq 5', 'Lainnya'],
+        'Lainnya': ['Tipe Lainnya']
+      }
+    };
 
     document.getElementById('menuBtn').addEventListener('click', () => {
       document.getElementById('mobileNav').classList.toggle('hidden');
@@ -782,86 +777,12 @@
       return 'Rp ' + num.toLocaleString('id-ID');
     }
 
-    // ==========================
-    // KALKULATOR ANGSURAN (CAPTURE 3)
-    // ==========================
-    let calcJaminanAktif = 'BPKB Motor';
-    let calcTenorAktif = 36;
-
-    // Estimasi bunga flat per bulan berdasarkan jenis jaminan
-    // Catatan: 27.500.000 / 36 + (27.500.000 * 0.009) = 763.889 + 247.500 = 1.011.389
-    const BUNGA_FLAT_BULANAN = {
-      'BPKB Motor': 0.009,      // 0.90% flat / bulan
-      'BPKB Mobil': 0.0075,     // 0.75% flat / bulan
-      'Sertifikat Rumah': 0.0065 // 0.65% flat / bulan
-    };
-
-    const calcSlider = document.getElementById('calcSlider');
-    const calcNominalInput = document.getElementById('calcNominalInput');
-    const calcNominalLabel = document.getElementById('calcNominalLabel');
-    const calcAngsuranHasil = document.getElementById('calcAngsuranHasil');
-
-    function hitungKalkulator() {
-      const pokok = Math.max(0, Number(calcNominalInput.value) || 0);
-      calcNominalLabel.textContent = formatRp(pokok);
-      if (pokok <= 500000000) {
-        calcSlider.value = pokok;
-      }
-
-      const rate = BUNGA_FLAT_BULANAN[calcJaminanAktif] || 0.009;
-      const angsuran = (pokok / calcTenorAktif) + (pokok * rate);
-      calcAngsuranHasil.textContent = formatRp(angsuran);
-    }
-
-    calcSlider.addEventListener('input', () => {
-      calcNominalInput.value = calcSlider.value;
-      hitungKalkulator();
-    });
-
-    calcNominalInput.addEventListener('input', hitungKalkulator);
-
-    document.querySelectorAll('.calc-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.calc-tab').forEach(b => {
-          b.className = 'calc-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition';
-        });
-        btn.className = 'calc-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition';
-        calcJaminanAktif = btn.dataset.jaminan;
-        hitungKalkulator();
-      });
-    });
-
-    document.querySelectorAll('.tenor-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tenor-tab').forEach(b => {
-          b.className = 'tenor-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-inkMuted hover:border-stone-300 transition';
-        });
-        btn.className = 'tenor-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-amberWarm-500 bg-amberWarm-100 text-pine-900 transition';
-        calcTenorAktif = Number(btn.dataset.tenor) || 36;
-        hitungKalkulator();
-      });
-    });
-
-    function terapkanKalkulatorKeSimulasi() {
-      const pokok = Number(calcNominalInput.value) || 25000000;
-      const sJenisEl = document.getElementById('sJenis');
-      const sDanaEl = document.getElementById('sDana');
-      const sTenorEl = document.getElementById('sTenor');
-
-      sJenisEl.value = calcJaminanAktif;
-      sDanaEl.value = pokok;
-      sTenorEl.value = calcTenorAktif + ' bulan';
-      updateSimulasi();
-
-      document.getElementById('simulasi').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // ==========================
-    // SIMULASI AWAL
-    // ==========================
     function setSimulasiJaminan(jenis) {
       const el = document.getElementById('sJenis');
-      if (el) { el.value = jenis; updateSimulasi(); }
+      if (el) {
+        el.value = jenis;
+        handleJenisChange();
+      }
     }
 
     function setHubungiProduk(produk) {
@@ -870,76 +791,165 @@
     }
 
     const sJenis = document.getElementById('sJenis');
-    const sTahun = document.getElementById('sTahun');
+    const sMerk = document.getElementById('sMerk');
+    const sType = document.getElementById('sType');
     const sDana = document.getElementById('sDana');
     const sTenor = document.getElementById('sTenor');
-    const wrapTahunKendaraan = document.getElementById('wrapTahunKendaraan');
+    const blokKendaraan = document.getElementById('blokKendaraan');
+
+    function populateMerkOptions(jenis) {
+      const mapMerk = DATA_KENDARAAN[jenis];
+      if (!mapMerk) {
+        sMerk.innerHTML = '<option value="">Pilih jenis jaminan dulu</option>';
+        sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+        return;
+      }
+      const merks = Object.keys(mapMerk);
+      sMerk.innerHTML = '<option value="">Pilih merk kendaraan</option>' +
+        merks.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+    }
+
+    function populateTypeOptions(jenis, merk) {
+      const listType = DATA_KENDARAAN[jenis]?.[merk];
+      if (!listType) {
+        sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+        return;
+      }
+      sType.innerHTML = '<option value="">Pilih type kendaraan</option>' +
+        listType.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function handleJenisChange() {
+      const jenis = sJenis.value;
+      if (jenis === 'BPKB Motor' || jenis === 'BPKB Mobil') {
+        blokKendaraan.classList.remove('hidden');
+        sMerk.disabled = false;
+        sType.disabled = false;
+        sMerk.required = true;
+        sType.required = true;
+        populateMerkOptions(jenis);
+      } else if (jenis === 'Sertifikat Rumah') {
+        blokKendaraan.classList.add('hidden');
+        sMerk.disabled = true;
+        sType.disabled = true;
+        sMerk.required = false;
+        sType.required = false;
+        sMerk.value = '';
+        sType.value = '';
+      } else {
+        blokKendaraan.classList.remove('hidden');
+        sMerk.disabled = false;
+        sType.disabled = false;
+        sMerk.required = false;
+        sType.required = false;
+        populateMerkOptions('');
+      }
+      updateSimulasi();
+    }
 
     function updateSimulasi() {
       document.getElementById('sDanaDisplay').textContent = formatRp(sDana.value);
       document.getElementById('sTenorBadge').textContent = 'Tenor: ' + sTenor.value;
 
       const jenis = sJenis.value;
-      const tahun = parseInt(sTahun.value, 10);
+      const merk = sMerk.value;
+      const type = sType.value;
       const cekEl = document.getElementById('sCekUnit');
 
+      if (!jenis) {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = 'Pilih jenis jaminan, merk, dan type unit untuk ringkasan awal.';
+        return;
+      }
+
       if (jenis === 'Sertifikat Rumah') {
-        sTahun.required = false;
-        sTahun.value = '';
-        wrapTahunKendaraan.classList.add('opacity-50');
-        sTahun.disabled = true;
-        sTahun.placeholder = 'Tidak perlu untuk sertifikat';
         cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
         cekEl.textContent = '✓ Jaminan Sertifikat Rumah siap dikonsultasikan dengan tim.';
         return;
-      } else {
-        sTahun.required = true;
-        sTahun.disabled = false;
-        wrapTahunKendaraan.classList.remove('opacity-50');
-        sTahun.placeholder = 'Contoh: 2019';
       }
 
-      if (!jenis || !tahun) {
-        cekEl.className = 'text-xs text-inkMuted pt-1';
-        cekEl.textContent = 'Pilih jenis jaminan dan tahun kendaraan untuk memeriksa ketentuan awal.';
-        return;
-      }
-
-      const minThn = jenis === 'BPKB Motor' ? 2016 : 2013;
-      if (tahun >= minThn && tahun <= 2026) {
+      if (merk && type) {
         cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
-        cekEl.textContent = `✓ ${jenis} tahun ${tahun} memenuhi kriteria awal (min. ${minThn}).`;
+        cekEl.textContent = `✓ ${jenis} — ${merk} ${type} siap dicek oleh tim FINMATE.`;
+      } else if (merk) {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = `Merk ${merk} dipilih. Silakan pilih type kendaraan.`;
       } else {
-        cekEl.className = 'text-xs font-semibold text-amberWarm-600 pt-1';
-        cekEl.textContent = `• Ketentuan awal ${jenis} min. tahun ${minThn}. Tetap bisa dikonsultasikan.`;
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = `Pilih merk ${jenis === 'BPKB Motor' ? 'motor' : 'mobil'} untuk menampilkan daftar type.`;
       }
     }
 
-    [sJenis, sTahun, sDana, sTenor].forEach(el => {
+    sJenis.addEventListener('change', handleJenisChange);
+    sMerk.addEventListener('change', () => {
+      populateTypeOptions(sJenis.value, sMerk.value);
+      updateSimulasi();
+    });
+    [sType, sDana, sTenor].forEach(el => {
       el.addEventListener('input', updateSimulasi);
       el.addEventListener('change', updateSimulasi);
     });
 
     // ==========================
-    // PANEL PENGELOLA & EXCEL
+    // MODAL PIN KUSTOM
     // ==========================
-    function bukaPanelPengelola() {
-      const inputPin = prompt('Masukkan PIN pengelola:');
-      if (inputPin === null) return;
-      if (inputPin === PIN_PENGELOLA) {
+    function bukaModalPin() {
+      const modal = document.getElementById('modalPin');
+      const input = document.getElementById('inputPinPengelola');
+      document.getElementById('pesanErrorPin').classList.add('hidden');
+      input.type = 'password';
+      input.value = '';
+      document.getElementById('labelLihatPin').textContent = 'Lihat';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function tutupModalPin() {
+      const modal = document.getElementById('modalPin');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleLihatPin() {
+      const input = document.getElementById('inputPinPengelola');
+      const label = document.getElementById('labelLihatPin');
+      if (input.type === 'password') {
+        input.type = 'text';
+        label.textContent = 'Sembunyi';
+      } else {
+        input.type = 'password';
+        label.textContent = 'Lihat';
+      }
+    }
+
+    document.getElementById('formPin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('inputPinPengelola').value;
+      if (val === PIN_PENGELOLA) {
+        tutupModalPin();
         const panel = document.getElementById('panel-pengelola');
         panel.classList.remove('hidden');
         renderTabel();
         panel.scrollIntoView({ behavior: 'smooth' });
       } else {
-        alert('PIN salah.');
+        document.getElementById('pesanErrorPin').classList.remove('hidden');
+        document.getElementById('inputPinPengelola').select();
       }
-    }
+    });
+
+    document.getElementById('modalPin').addEventListener('click', (e) => {
+      if (e.target.id === 'modalPin') tutupModalPin();
+    });
 
     function kunciPanelPengelola() {
       document.getElementById('panel-pengelola').classList.add('hidden');
     }
 
+    // ==========================
+    // DATABASE & EXCEL MULTI-SHEET
+    // ==========================
     function ambilDatabase() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -981,7 +991,8 @@
       const wa = prompt('Nomor WhatsApp:', '08');
       const kota = prompt('Kota / Kabupaten:', 'Bogor');
       const produk = prompt('Jenis Jaminan / Produk:', 'BPKB Motor');
-      const tahunUnit = prompt('Tahun Unit (isi - jika bukan kendaraan):', '2019');
+      const merk = prompt('Merk Kendaraan (isi - jika bukan kendaraan):', 'Yamaha');
+      const type = prompt('Type Kendaraan (isi - jika bukan kendaraan):', 'NMAX');
       const danaStr = prompt('Estimasi dana (angka saja):', '20000000');
       const catatan = prompt('Tenor / Catatan:', '24 bulan');
 
@@ -991,24 +1002,36 @@
         wa: (wa || '-').trim(),
         kota: (kota || '-').trim(),
         produk: (produk || '-').trim(),
-        tahunUnit: (tahunUnit || '-').trim(),
+        merk: (merk || '-').trim(),
+        type: (type || '-').trim(),
         dana: parseInt((danaStr || '0').replace(/\D/g, ''), 10) || 0,
         catatan: (catatan || '-').trim()
       });
     }
 
-    function renderTabel() {
+    function getFilteredRows() {
       const rows = ambilDatabase();
+      const q = (document.getElementById('filterTabel')?.value || '').trim().toLowerCase();
+      if (!q) return rows;
+      return rows.filter(r =>
+        [r.nama, r.wa, r.kota, r.produk, r.sumber, r.catatan, r.merk, r.type]
+          .some(v => String(v || '').toLowerCase().includes(q))
+      );
+    }
+
+    function renderTabel() {
+      const allRows = ambilDatabase();
+      const rows = getFilteredRows();
       const tbody = document.getElementById('bodyDatabase');
-      document.getElementById('statTotal').textContent = rows.length;
-      const totalDana = rows.reduce((acc, r) => acc + (Number(r.dana) || 0), 0);
+      document.getElementById('statTotal').textContent = allRows.length;
+      const totalDana = allRows.reduce((acc, r) => acc + (Number(r.dana) || 0), 0);
       document.getElementById('statDana').textContent = formatRp(totalDana);
 
       if (rows.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="11" class="py-8 px-4 text-center text-inkMuted">
-              Belum ada data tersimpan di perangkat ini.
+            <td colspan="12" class="py-8 px-4 text-center text-inkMuted">
+              ${allRows.length === 0 ? 'Belum ada data tersimpan di perangkat ini.' : 'Tidak ada data yang cocok dengan pencarian.'}
             </td>
           </tr>`;
         return;
@@ -1023,7 +1046,8 @@
           <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.wa)}</td>
           <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.kota)}</td>
           <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.produk)}</td>
-          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.tahunUnit)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.merk || '-')}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.type || '-')}</td>
           <td class="py-3 px-4 whitespace-nowrap font-semibold">${formatRp(r.dana)}</td>
           <td class="py-3 px-4">${escapeHtml(r.catatan)}</td>
           <td class="py-3 px-4 text-center">
@@ -1043,80 +1067,260 @@
         .replace(/"/g, '&quot;');
     }
 
-    function exportKeExcel() {
-      const rows = ambilDatabase();
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function exportKeExcelCanggih() {
+      const rows = getFilteredRows();
       if (rows.length === 0) {
         alert('Tidak ada data untuk di-export ke Excel.');
         return;
       }
 
-      const tableHtml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:x="urn:schemas-microsoft-com:office:excel"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="UTF-8">
-          <style>
-            th { background-color: #0F2A2E; color: #FFFFFF; font-weight: bold; padding: 8px; border: 1px solid #CBD5E1; }
-            td { padding: 7px; border: 1px solid #CBD5E1; }
-          </style>
-        </head>
-        <body>
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Sumber</th>
-                <th>Nama Lengkap</th>
-                <th>Nomor WhatsApp</th>
-                <th>Kota / Kabupaten</th>
-                <th>Jenis Jaminan / Produk</th>
-                <th>Tahun Unit</th>
-                <th>Estimasi Dana (Rp)</th>
-                <th>Tenor / Catatan</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map((r, i) => `
-                <tr>
-                  <td>${i + 1}</td>
-                  <td>${escapeHtml(r.tanggal)}</td>
-                  <td>${escapeHtml(r.sumber)}</td>
-                  <td>${escapeHtml(r.nama)}</td>
-                  <td>'${escapeHtml(r.wa)}</td>
-                  <td>${escapeHtml(r.kota)}</td>
-                  <td>${escapeHtml(r.produk)}</td>
-                  <td>${escapeHtml(r.tahunUnit)}</td>
-                  <td>${Number(r.dana) || 0}</td>
-                  <td>${escapeHtml(r.catatan)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </body>
-        </html>`;
+      // Kolom pada Rekap Data:
+      // A=No, B=Tanggal, C=Sumber, D=Nama Lengkap, E=Nomor WhatsApp,
+      // F=Kota / Kabupaten, G=Jenis Jaminan / Produk, H=Merk Kendaraan,
+      // I=Type Kendaraan, J=Estimasi Dana, K=Tenor / Catatan
+      const dataStartRow = 5;
+      const dataEndRow = dataStartRow + rows.length - 1;
 
-      const blob = new Blob([tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const dataRowsXml = rows.map((r, i) => {
+        const zebra = i % 2 === 1 ? ' ss:StyleID="Zebra"' : '';
+        const danaVal = Number(r.dana) || 0;
+        return `
+          <Row${zebra}>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${i + 1}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="String">${escapeXml(r.tanggal)}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="String">${escapeXml(r.sumber)}</Data></Cell>
+            <Cell ss:StyleID="BoldText"><Data ss:Type="String">${escapeXml(r.nama)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.wa)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.kota)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.produk)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.merk || '-')}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.type || '-')}</Data></Cell>
+            <Cell ss:StyleID="CurrencyRp"><Data ss:Type="Number">${danaVal}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.catatan)}</Data></Cell>
+          </Row>`;
+      }).join('');
+
+      const kategoriList = ['BPKB Motor', 'BPKB Mobil', 'Sertifikat Rumah', 'Pembiayaan Kendaraan'];
+      const extraKategori = [...new Set(rows.map(r => r.produk).filter(p => p && !kategoriList.includes(p)))];
+      const semuaKategori = [...kategoriList, ...extraKategori];
+
+      const ringkasanRowsXml = semuaKategori.map(kat => {
+        const cocok = rows.filter(r => r.produk === kat);
+        const jumlah = cocok.length;
+        const sumNominal = cocok.reduce((acc, x) => acc + (Number(x.dana) || 0), 0);
+        return `
+          <Row>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(kat)}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${jumlah}</Data></Cell>
+            <Cell ss:StyleID="CurrencyRp"><Data ss:Type="Number">${sumNominal}</Data></Cell>
+          </Row>`;
+      }).join('');
+
+      const sumberList = ['Simulasi', 'Konsultasi', 'Manual'];
+      const sumberRowsXml = sumberList.map(sb => {
+        const cocok = rows.filter(r => r.sumber === sb);
+        const jumlah = cocok.length;
+        const sumNominal = cocok.reduce((acc, x) => acc + (Number(x.dana) || 0), 0);
+        return `
+          <Row>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(sb)}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${jumlah}</Data></Cell>
+            <Cell ss:StyleID="CurrencyRp"><Data ss:Type="Number">${sumNominal}</Data></Cell>
+          </Row>`;
+      }).join('');
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#1C242B"/>
+    </Style>
+    <Style ss:ID="Title">
+      <Font ss:FontName="Calibri" ss:Size="15" ss:Bold="1" ss:Color="#0F2A2E"/>
+    </Style>
+    <Style ss:ID="Subtitle">
+      <Font ss:FontName="Calibri" ss:Size="10" ss:Italic="1" ss:Color="#5C6770"/>
+    </Style>
+    <Style ss:ID="Header">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#0F2A2E" ss:Pattern="Solid"/>
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D99B26"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1F4E56"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1F4E56"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="TextCell">
+      <Alignment ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="BoldText">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Alignment ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CenterCell">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CurrencyRp">
+      <NumberFormat ss:Format="&quot;Rp&quot; #,##0"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="Zebra">
+      <Interior ss:Color="#FAF8F5" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="TotalLabel">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Interior ss:Color="#FDF6E7" ss:Pattern="Solid"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="2" ss:Color="#0F2A2E"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="TotalCurrency">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Interior ss:Color="#FDF6E7" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="&quot;Rp&quot; #,##0"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="2" ss:Color="#0F2A2E"/>
+      </Borders>
+    </Style>
+  </Styles>
+
+  <Worksheet ss:Name="Rekap Data">
+    <Table>
+      <Column ss:Width="45"/>
+      <Column ss:Width="95"/>
+      <Column ss:Width="95"/>
+      <Column ss:Width="170"/>
+      <Column ss:Width="135"/>
+      <Column ss:Width="140"/>
+      <Column ss:Width="170"/>
+      <Column ss:Width="130"/>
+      <Column ss:Width="140"/>
+      <Column ss:Width="145"/>
+      <Column ss:Width="150"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Title"><Data ss:Type="String">FINMATE — REKAP DATA SIMULASI &amp; KONSULTASI</Data></Cell>
+      </Row>
+      <Row ss:Height="18">
+        <Cell ss:StyleID="Subtitle"><Data ss:Type="String">Diekspor pada: ${escapeXml(new Date().toLocaleString('id-ID'))} | Total Baris: ${rows.length}</Data></Cell>
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">No</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Tanggal</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Sumber</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Nama Lengkap</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Nomor WhatsApp</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Kota / Kabupaten</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jenis Jaminan / Produk</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Merk Kendaraan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Type Kendaraan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Estimasi Dana</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Tenor / Catatan</Data></Cell>
+      </Row>
+      ${dataRowsXml}
+      <Row ss:Height="22">
+        <Cell ss:MergeAcross="8" ss:StyleID="TotalLabel"><Data ss:Type="String">TOTAL ESTIMASI DANA</Data></Cell>
+        <Cell ss:StyleID="TotalCurrency" ss:Formula="=SUM(J${dataStartRow}:J${dataEndRow})"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:StyleID="TotalLabel"><Data ss:Type="String">${rows.length} Entri</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+
+  <Worksheet ss:Name="Ringkasan Statistik">
+    <Table>
+      <Column ss:Width="190"/>
+      <Column ss:Width="110"/>
+      <Column ss:Width="160"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Title"><Data ss:Type="String">RINGKASAN PER JENIS JAMINAN / PRODUK</Data></Cell>
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jenis Jaminan / Produk</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jumlah Data</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Total Estimasi Dana</Data></Cell>
+      </Row>
+      ${ringkasanRowsXml}
+      <Row ss:Height="22">
+        <Cell ss:StyleID="TotalLabel"><Data ss:Type="String">TOTAL</Data></Cell>
+        <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${rows.length}</Data></Cell>
+        <Cell ss:StyleID="TotalCurrency"><Data ss:Type="Number">${rows.reduce((a, b) => a + (Number(b.dana) || 0), 0)}</Data></Cell>
+      </Row>
+      <Row ss:Height="16"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Title"><Data ss:Type="String">RINGKASAN PER SUMBER FORM</Data></Cell>
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Sumber</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jumlah Data</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Total Estimasi Dana</Data></Cell>
+      </Row>
+      ${sumberRowsXml}
+    </Table>
+  </Worksheet>
+</Workbook>`;
+
+      const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const tglFile = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `Gadaikanku-Data-${tglFile}.xls`;
+      a.download = `FINMATE-Laporan-${tglFile}.xls`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    // Submit Form Simulasi -> simpan ke DB, buka WA, dan RESET form kembali kosong
     document.getElementById('simForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const formEl = e.target;
       const nama = document.getElementById('sNama').value.trim();
       const wa = document.getElementById('sWa').value.trim();
       const jenis = sJenis.value;
-      const tahun = jenis === 'Sertifikat Rumah' ? '-' : (sTahun.value || '-');
+      const isKendaraan = jenis === 'BPKB Motor' || jenis === 'BPKB Mobil';
+      const merk = isKendaraan ? (sMerk.value || '-') : '-';
+      const type = isKendaraan ? (sType.value || '-') : '-';
       const kota = document.getElementById('sKota').value.trim();
       const danaNum = Number(sDana.value) || 0;
       const tenor = sTenor.value;
@@ -1127,31 +1331,30 @@
         wa,
         kota,
         produk: jenis,
-        tahunUnit: tahun,
+        merk,
+        type,
         dana: danaNum,
         catatan: tenor
       });
 
       const pesan =
-        `Halo Tim Gadaikanku, saya ingin konsultasi awal:%0A%0A` +
+        `Halo Tim FINMATE, saya ingin konsultasi awal:%0A%0A` +
         `• Nama: ${encodeURIComponent(nama)}%0A` +
         `• No. WA: ${encodeURIComponent(wa)}%0A` +
         `• Kota/Kabupaten: ${encodeURIComponent(kota)}%0A` +
         `• Jenis Jaminan: ${encodeURIComponent(jenis)}%0A` +
-        (jenis !== 'Sertifikat Rumah' ? `• Tahun Unit: ${encodeURIComponent(tahun)}%0A` : '') +
+        (isKendaraan ? `• Merk Kendaraan: ${encodeURIComponent(merk)}%0A• Type Kendaraan: ${encodeURIComponent(type)}%0A` : '') +
         `• Estimasi Dana: ${encodeURIComponent(formatRp(danaNum))}%0A` +
         `• Tenor: ${encodeURIComponent(tenor)}%0A%0A` +
-        (jenis !== 'Sertifikat Rumah' ? `Saya akan melampirkan foto STNK kendaraan untuk pengecekan awal.` : `Mohon informasi proses konsultasi untuk agunan sertifikat rumah.`);
+        (isKendaraan ? `Saya akan melampirkan foto STNK kendaraan untuk pengecekan awal.` : `Mohon informasi proses konsultasi untuk agunan sertifikat rumah.`);
 
       window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
 
-      // Kembalikan form ke keadaan kosong
       formEl.reset();
       document.getElementById('sDana').value = '';
-      updateSimulasi();
+      handleJenisChange();
     });
 
-    // Submit Form Hubungi Kami -> simpan ke DB, buka WA, dan RESET form kembali kosong (Capture 1)
     document.getElementById('hubForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const formEl = e.target;
@@ -1169,13 +1372,14 @@
         wa,
         kota,
         produk,
-        tahunUnit: '-',
+        merk: '-',
+        type: '-',
         dana: danaNum,
         catatan: 'Waktu: ' + waktu
       });
 
       const pesan =
-        `Halo Tim Gadaikanku, saya ingin berkonsultasi:%0A%0A` +
+        `Halo Tim FINMATE, saya ingin berkonsultasi:%0A%0A` +
         `• Nama: ${encodeURIComponent(nama)}%0A` +
         `• No. WA: ${encodeURIComponent(wa)}%0A` +
         `• Kota/Kabupaten: ${encodeURIComponent(kota)}%0A` +
@@ -1185,13 +1389,10 @@
 
       window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
 
-      // Kembalikan form ke keadaan kosong
       formEl.reset();
     });
 
-    // Inisialisasi awal
-    hitungKalkulator();
-    updateSimulasi();
+    handleJenisChange();
   </script>
 </body>
 </html>
